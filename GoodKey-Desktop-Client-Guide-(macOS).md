@@ -34,12 +34,12 @@ By default, the GoodKey application operates with the production server. To use 
    nano ~/.zshrc
    ```
 
-3. **Add the Environment Variable:**
-   - Add the following line to the file:
+3. **Add the Environment Variable:**  
+   Add the following line to the file:
    ```bash
    export GOODKEY_ENV=canary
    ```
-   * Save the file and exit the editor.
+   Save the file and exit the editor.
 
 4. **Apply the Changes:**  
    To apply the changes, either restart your computer or run the following command in the terminal:

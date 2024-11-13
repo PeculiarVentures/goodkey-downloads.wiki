@@ -23,14 +23,32 @@ By default, the GoodKey application operates with the production server. To use 
    Launch the **Terminal** application from the Applications folder or by searching for it in Spotlight.
 
 2. **Edit the Shell Profile**:  
-   Depending on your shell, you need to edit the appropriate profile file:
+   Depending on your shell, you need to edit the appropriate profile file. Use a text editor to open the file. For example, to edit with `nano`:
    - For **bash**: Edit `~/.bash_profile`
-   - For **zsh**: Edit `~/.zshrc`
+   ```bash
+   nano ~/.bash_profile
+   ```
 
-   Use a text editor to open the file. For example, to edit with `nano`, run:
+   - For **zsh**: Edit `~/.zshrc`
    ```bash
    nano ~/.zshrc
-Note: After setting the environment variable, it is important to restart your computer for the changes to take effect.
+   ```
+
+3. **Add the Environment Variable:**
+   - Add the following line to the file:
+   ```bash
+   export GOODKEY_ENV=canary
+   ```
+   * Save the file and exit the editor.
+
+4. **Apply the Changes:**  
+   To apply the changes, either restart your computer or run the following command in the terminal:
+   ```bash
+   source ~/.zshrc
+   ```
+> [!NOTE]
+> After setting the environment variable, it is important to restart your computer for the changes to take effect.
+
 
 ### Setting Up the GoodKey Client
 * The GoodKey client allows users to manage cryptographic keys and certificates associated with their GoodKey account. 

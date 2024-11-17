@@ -17,7 +17,7 @@ When installing or updating the GoodKey application, it is recommended to close 
 
 By default, the GoodKey application operates with the production server. To use the canary server, you need to set a global environment variable `GOODKEY_ENV` with the value `canary`.
 
-### Setting the Environment Variable on macOS
+### Setting the Environment Variable
 
 1. **Open Terminal**:  
    Launch the **Terminal** application from the Applications folder or by searching for it in Spotlight.
@@ -54,6 +54,43 @@ By default, the GoodKey application operates with the production server. To use 
 * The GoodKey client allows users to manage cryptographic keys and certificates associated with their GoodKey account. 
 * Before integrating it with applications, ensure that the client is properly installed and authenticated.
 
-1. ** 
+* If You Don't Have an Account:
 
+1. **Go to the Login Page**  
+   Visit the page: [https://login.goodkey.pp.ua/v0](https://login.goodkey.pp.ua/v0) and log in using your email or Google account.
+
+2. **Create an Organization**  
+   After logging in, create an organization within the platform.
+
+3. **Create a Key in Your Organization**  
+   Navigate to your newly created organization and generate a key.
+
+4. **Generate a Certificate Signing Request (CSR)**  
+   - Go to the "Certificates" section.  
+   - Use the key you just created to generate a Certificate Signing Request (CSR).  
+
+5. **Generate a Certificate**  
+   - Copy the CSR you generated.  
+   - Visit [https://peculiarventures.github.io/goodkey-demo-ca/](https://peculiarventures.github.io/goodkey-demo-ca/) to generate a certificate.  
+
+6. **Import the Certificate**  
+   - Copy the generated certificate in PEM format.  
+   - Return to the "Certificates" section and import the certificate.
+
+---
+
+* If an Organization Already Exists:
+
+1. **Create a Key and an Associated Certificate**  
+   - Within your existing organization, generate a new key.  
+   - Use this key to generate a certificate as described above (steps 4–6).
+
+---
+
+ **Create a Token**  
+   - Navigate to your organization and create a token.  
+   - During the token creation process, link it to the key and certificate you created.
+
+ **Copy the Token**  
+   - Once the token is created, copy it for use in your applications.
 

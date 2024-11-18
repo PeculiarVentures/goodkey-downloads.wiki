@@ -4,7 +4,8 @@ To begin using the GoodKey desktop client, download the latest version from the 
 
 [GoodKey Downloads](https://github.com/PeculiarVentures/goodkey-downloads/releases)
 
-* Important Note:
+> [!NOTE]
+> **Important:**
 You might see a message stating the app can't be opened because it is from an unidentified developer.  
 Go to **System Preferences > Security & Privacy > General**, and click **Open Anyway** to bypass this warning.
 

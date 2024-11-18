@@ -160,7 +160,7 @@ Certificates:
 ## Integrating GoodKey PKCS#11 Module with Applications
 > The GoodKey client includes a PKCS#11 module that enables integration with various applications for cryptographic operations.
 
-### Adobe Acrobat Reader
+## Adobe Acrobat Reader
 > Adobe Acrobat Reader can utilize the GoodKey PKCS#11 module to digitally sign PDF documents.
 
 #### Adding the PKCS#11 Provider

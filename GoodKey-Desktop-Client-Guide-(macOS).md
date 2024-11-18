@@ -17,7 +17,7 @@ When installing or updating the GoodKey application, it is recommended to close 
 
 By default, the GoodKey application operates with the production server. To use the canary server, you need to set a global environment variable `GOODKEY_ENV` with the value `canary`.
 
-### Setting the Environment Variable
+**Setting the Environment Variable**
 
 1. **Open Terminal**:  
    Launch the **Terminal** application from the Applications folder or by searching for it in Spotlight.

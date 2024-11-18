@@ -157,13 +157,12 @@ Certificates:
   Has Key: true
 ```
 
-## Integrating GoodKey PKCS#11 Module with Applications
+## Integrating GoodKey PKCS#11 Module with Applications (Adobe Acrobat Reader)
 > The GoodKey client includes a PKCS#11 module that enables integration with various applications for cryptographic operations.
 
-## Adobe Acrobat Reader
 > Adobe Acrobat Reader can utilize the GoodKey PKCS#11 module to digitally sign PDF documents.
 
-#### Adding the PKCS#11 Provider
+* Adding the PKCS#11 Provider
 
 1. **Launch Adobe Acrobat Reader.**
 
@@ -182,7 +181,7 @@ Certificates:
      -  `/usr/local/lib/gkp11.so`
    - Click **Open**, then **OK** to confirm.
 
-#### Signing a Document
+* Signing a Document
 
 1. **Open the PDF Document** you wish to sign. 
 For example: [doc_for_signing.pdf](https://github.com/user-attachments/files/17804711/doc_for_signing.pdf)
@@ -207,15 +206,15 @@ For example: [doc_for_signing.pdf](https://github.com/user-attachments/files/178
 > [!NOTE]
 >  Adobe Acrobat Reader does not support ECDSA signatures. Use an RSA certificate for signing.
 
-### Using `pkcs11-tool`
+## Using `pkcs11-tool`
 
-The `pkcs11-tool` utility, which is part of the OpenSC project, allows command-line interaction with PKCS#11 modules for various cryptographic operations.
+> The `pkcs11-tool` utility, which is part of the OpenSC project, allows command-line interaction with PKCS#11 modules for various cryptographic operations.
 
-#### Installing `pkcs11-tool`
+**Installing `pkcs11-tool`**
 
 To install `pkcs11-tool`, download the latest release from the [OpenSC GitHub releases page](https://github.com/opensc/opensc/releases) and follow the installation instructions for your operating system.
 
-#### Listing Objects on the Device
+*  **Listing Objects on the Device**
 
 To display all objects (keys, certificates) on the GoodKey PKCS#11 module:
 
@@ -223,16 +222,16 @@ To display all objects (keys, certificates) on the GoodKey PKCS#11 module:
 pkcs11-tool --module /usr/local/lib/gkp11.so -O
 ```
 
-This command will list all keys and certificates available on the device. Make sure to copy the ID of the private key you intend to use for signing operations.
+> This command will list all keys and certificates available on the device. Make sure to copy the ID of the private key you intend to use for signing operations.
 
-#### Listing Supported Mechanisms
+*  **Listing Supported Mechanisms**
 
 To list all cryptographic mechanisms supported by the GoodKey PKCS#11 module:
 
 ```bash
 pkcs11-tool --module /usr/local/lib/gkp11.so -M
 ```
-#### Signing and Verifying Data
+* **Signing and Verifying Data**
 
 Use the key ID obtained from the list of objects for signing and verifying data. You can get the key ID by listing the objects on the device using the `pkcs11-tool` command.
 
@@ -242,7 +241,7 @@ To sign data, you need a test file with the data you want to sign. You can use y
 echo "Sample data to be signed" > data.txt
 ```
 
-##### RSA Algorithm
+1. **RSA Algorithm**
 
 **Signing Data with RSA:**
 
@@ -263,9 +262,9 @@ pkcs11-tool --module /usr/local/lib/gkp11.so --verify \
   --input-file data.txt \
   --signature-file signature.bin
 ```
-Replace `<RSA_KEY_ID>` with your RSA key's identifier.
+> Replace `<RSA_KEY_ID>` with your RSA key's identifier.
 
-##### ECDSA Algorithm
+2. **ECDSA Algorithm**
 
 **Signing Data with ECDSA:**
 
@@ -287,9 +286,9 @@ pkcs11-tool --module /usr/local/lib/gkp11.so --verify \
   --signature-file signature.bin
 ```
 
-Replace `<EC_KEY_ID>` with your ECDSA key's identifier.
+> Replace `<EC_KEY_ID>` with your ECDSA key's identifier.
 
-### Fortify
+## Fortify
 
 Fortify is a cryptographic library that supports PKCS#11 modules. To configure Fortify to use the GoodKey PKCS#11 module:
 

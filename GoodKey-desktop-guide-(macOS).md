@@ -187,16 +187,15 @@ Certificates:
 1. **Open the PDF Document** you wish to sign. 
 For example: [doc_for_signing.pdf](https://github.com/user-attachments/files/17804711/doc_for_signing.pdf)
 
-2. **Prepare the Form:**
+> [!NOTE]
+> But if you have document without Signature Field you need:  
+>  **Prepare the Form:**
+> - Go to **Tools** > **Prepare Form**.
+> - Use the **Add a Digital Signature Field** tool to place a signature field in the document.
+>  **Exit Prepare Form Mode:**
+>  - Click **Close** in the **Prepare Form** toolbar.
 
-   - Go to **Tools** > **Prepare Form**.
-   - Use the **Add a Digital Signature Field** tool to place a signature field in the document.
-
-3. **Exit Prepare Form Mode:**
-
-   - Click **Close** in the **Prepare Form** toolbar.
-
-4. **Sign the Document:**
+2. **Sign the Document:**
 
    - Click on the signature field you added.
    - In the **Sign with a Digital ID** dialog, select your certificate from the GoodKey PKCS#11 module.

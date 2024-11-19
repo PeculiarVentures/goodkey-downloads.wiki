@@ -13,50 +13,12 @@ Go to **System Preferences > Security & Privacy > General**, and click **Open An
 When installing or updating the GoodKey application, it is recommended to close any applications that interact with it, such as Adobe Acrobat, Fortify, and others, to avoid potential conflicts.
 
 ---
-
-## Configuring Server Environment
-
-By default, the GoodKey application operates with the production server. To use the canary server, you need to set a global environment variable `GOODKEY_ENV` with the value `canary`.
-
-**Setting the Environment Variable**
-
-1. **Open Terminal**:  
-   Launch the **Terminal** application from the Applications folder or by searching for it in Spotlight.
-
-2. **Edit the Shell Profile**:  
-   Depending on your shell, you need to edit the appropriate profile file. Use a text editor to open the file. For example, to edit with `nano`:
-   - For **bash**: Edit `~/.bash_profile`
-   ```bash
-   nano ~/.bash_profile
-   ```
-
-   - For **zsh**: Edit `~/.zshrc`
-   ```bash
-   nano ~/.zshrc
-   ```
-
-3. **Add the Environment Variable:**  
-   Add the following line to the file:
-   ```bash
-   export GOODKEY_ENV=canary
-   ```
-   Save the file and exit the editor.
-
-4. **Apply the Changes:**  
-   To apply the changes, either restart your computer or run the following command in the terminal:
-   ```bash
-   source ~/.zshrc
-   ```
-> [!NOTE]
-> After setting the environment variable, it is important to restart your computer for the changes to take effect.
-
-
 ## Setting Up the GoodKey Client
 
  **If You Don't Have an Account:**
 
 1. **Go to the Login Page**  
-   Visit the page: [https://login.goodkey.pp.ua/](https://login.goodkey.pp.ua/) and log in using your email or Google account.
+   Visit the page: [https://login.goodkey.pp.ua/](https://login.goodkey.pp.ua/) and login using your email or Google account.
 
 2. **Create an Organization**  
    After logging in, create an organization within the platform.
@@ -91,7 +53,7 @@ By default, the GoodKey application operates with the production server. To use 
 
 **Register the Client with the Token:** 
 ```bash
- gkutils auth register -t <YourAccessToken>
+gkutils auth register -t <YourAccessToken> -e canary
 ```
 
 > Replace <YourAccessToken> with your actual token.

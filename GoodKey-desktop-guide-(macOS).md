@@ -51,12 +51,44 @@ When installing or updating the GoodKey application, it is recommended to close 
    - During the token creation process, link it to the key and certificate you created.
    - Once the token is created, copy it for use in your applications.
 
+To verify if the GoodKey client is authenticated, open your terminal or command prompt and run:
+
+```bash
+gkutils auth status
+```
+**Expected Output if Not Authenticated:**
+
+```bash
+rpc error: code = Unknown desc = Client for GoodKey Server is not initialized. Run 'gkutils auth register' to authenticate.
+```
+
 **Register the Client with the Token:** 
 ```bash
 gkutils auth register -t <YourAccessToken> -e canary
 ```
 
 > Replace <YourAccessToken> with your actual token.
+---
+> ## Registering the Client via browser
+> **You can also use registering the Client via browser, but before that you need to go through [GoodKey configuring server environment ](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment)**
+>
+>1. **Initiate the Registration Process:**
+>
+>  ```bash
+>  gkutils auth register
+>  ```
+>
+>2. **Authenticate via Browser:**
+>
+>  - A browser window will open automatically.
+>  - Log in to your GoodKey account.
+>  - Authorize the client when prompted.
+>  - Approve any prompts to open the application from the browser.
+>
+> 3. **Complete Registration:**
+>   - Return to the terminal.
+>  - The client should now be registered and authenticated.
+---
 
 **Verifying Authentication**
 

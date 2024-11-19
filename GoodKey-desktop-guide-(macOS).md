@@ -61,33 +61,38 @@ gkutils auth status
 ```bash
 rpc error: code = Unknown desc = Client for GoodKey Server is not initialized. Run 'gkutils auth register' to authenticate.
 ```
+## Client Registration
 
-**Register the Client with the Token:** 
+> [!NOTE]
+>You can register the client using one of two methods: with a token or via a browser. Below are the details for both options.
+
+**Option 1: Register the Client with a Token**
+
 ```bash
 gkutils auth register -t <YourAccessToken> -e canary
 ```
-
 > Replace <YourAccessToken> with your actual token.
----
-> ## Registering the Client via browser
-> **You can also use registering the Client via browser, but before that you need to go through [GoodKey configuring server environment ](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment)**
->
->1. **Initiate the Registration Process:**
->
->  ```bash
->  gkutils auth register
->  ```
->
->2. **Authenticate via Browser:**
->
->  - A browser window will open automatically.
->  - Log in to your GoodKey account.
->  - Authorize the client when prompted.
->  - Approve any prompts to open the application from the browser.
->
-> 3. **Complete Registration:**
->   - Return to the terminal.
->  - The client should now be registered and authenticated.
+
+**Option 2: Register the Client via Browser**
+
+**You can also use registering the Client via browser, but before that you need to go through [GoodKey configuring server environment ](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment)**
+
+1. **Initiate the Registration Process:**
+
+  ```bash
+  gkutils auth register
+  ```
+
+2. **Authenticate via Browser:**
+
+  - A browser window will open automatically.
+  - Log in to your GoodKey account.
+  - Authorize the client when prompted.
+  - Approve any prompts to open the application from the browser.
+
+ 3. **Complete Registration:**
+   - Return to the terminal.
+  - The client should now be registered and authenticated.
 ---
 
 **Verifying Authentication**

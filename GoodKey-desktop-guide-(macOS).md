@@ -44,8 +44,6 @@ When installing or updating the GoodKey application, it is recommended to close 
    - Within your existing organization, generate a new key.  
    - Use this key to generate a certificate as described above (steps 4–6).
 
----
-
  **Create and copy the Token**  
    - Navigate to your organization and create a token.  
    - During the token creation process, link it to the key and certificate you created.

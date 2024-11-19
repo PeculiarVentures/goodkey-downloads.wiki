@@ -56,7 +56,7 @@ By default, the GoodKey application operates with the production server. To use 
  **If You Don't Have an Account:**
 
 1. **Go to the Login Page**  
-   Visit the page: [https://login.goodkey.pp.ua/v0](https://login.goodkey.pp.ua/v0) and log in using your email or Google account.
+   Visit the page: [https://login.goodkey.pp.ua/](https://login.goodkey.pp.ua/) and log in using your email or Google account.
 
 2. **Create an Organization**  
    After logging in, create an organization within the platform.

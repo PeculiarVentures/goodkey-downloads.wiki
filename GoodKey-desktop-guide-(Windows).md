@@ -4,8 +4,6 @@ To begin using the GoodKey desktop client, download the latest version from the 
 
 - [GoodKey Downloads](https://github.com/PeculiarVentures/goodkey-downloads/releases)
 
-## Allowing Installation of an Untrusted Application
-
 > You may receive a warning from SmartScreen. Click **More info** and then **Run anyway**.
 
 > [!NOTE]

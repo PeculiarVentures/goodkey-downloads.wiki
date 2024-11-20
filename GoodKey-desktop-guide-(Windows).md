@@ -194,7 +194,7 @@ To use `signtool`, you need valid certificates that have code signing capabiliti
 
 GoodKey certificates in the My store can be used with `signtool` to sign files.
 
-## Adding `signtool` to the PATH Environment Variable
+* **Adding `signtool` to the PATH Environment Variable**
 
 If the `signtool` utility is not recognized in the terminal, you need to add its path to the `PATH` environment variable. The path depends on the installed version of the Windows Kit. For example:
 
@@ -205,7 +205,7 @@ $env:PATH += ";C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64"
 >**Note:** Adjust the version number (`10.0.22621.0`) to match the installed version of the Windows Kit on your system.
 >**Important:** If you run the signing command from the Visual Studio Developer Command Prompt, the utility may not detect certificates from the GoodKey provider.
 
-## Creating a Demo File for Signing
+* **Creating a Demo File for Signing**
 
 To create a demo file named `data.ps1` for signing, follow these steps:
 
@@ -227,7 +227,7 @@ To create a demo file named `data.ps1` for signing, follow these steps:
 
 Now you have a demo file `data.ps1` that you can use for signing with `signtool`.
 
-## Signing an Executable File
+* **Signing an Executable File**
 
 Use the following command to sign an executable file:
 
@@ -237,7 +237,7 @@ signtool sign /sha1 <SHA1_Thumbprint> /fd SHA256 /tr http://timestamp.digicert.c
 
 Replace `<SHA1_Thumbprint>` with the SHA-1 thumbprint of your GoodKey certificate (e.g., `f8af4d207c1d3745b5db8bf390e3c6438614dc3e`). You can obtain the thumbprint from the [list of certificates in the terminal](#listing-certificates-in-the-my-store) or from the GoodKey website. This command signs the file `data.ps1` with SHA-256 and adds a timestamp from the specified URL.
 
-## Verifying a Signature
+* **Verifying a Signature**
 
 To verify the signature on a file, use the following command:
 

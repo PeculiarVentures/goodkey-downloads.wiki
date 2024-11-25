@@ -31,7 +31,7 @@ When installing or updating the GoodKey application, it is recommended to close 
    - Use the key you just created to generate a Certificate Signing Request (CSR).  
 
 5. **Generate a Certificate**  
-   - Copy the CSR you generated.  
+   - Copy the CSR (Certificate Signing Request) you generated.  
    - Visit [https://peculiarventures.github.io/goodkey-demo-ca/](https://peculiarventures.github.io/goodkey-demo-ca/) to generate a certificate.  
 
 6. **Import the Certificate**  

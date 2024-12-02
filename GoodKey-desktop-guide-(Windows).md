@@ -211,7 +211,7 @@ To create a demo file named `data.ps1` for signing, follow these steps:
 
 1. **Open a Text Editor:**
 
-- You can use any text editor, such as Notepad on Windows or nano on macOS/Linux.
+- You can use any text editor, such as Notepad.
 
 2. **Create the File:**
 

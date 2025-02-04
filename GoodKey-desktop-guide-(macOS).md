@@ -203,6 +203,10 @@ For example: [doc_for_signing.pdf](https://github.com/user-attachments/files/178
 > [!NOTE]
 >  Adobe Acrobat Reader does not support ECDSA signatures. Use an RSA certificate for signing.
 
+> [!IMPORTANT]  
+> Use S/MIME certificates for signing and encryption during testing.  
+> Do not create multiple certificates for one key (Adobe displays only one per key).  
+
 ## Using `pkcs11-tool`
 
 > The `pkcs11-tool` utility, which is part of the OpenSC project, allows command-line interaction with PKCS#11 modules for various cryptographic operations.

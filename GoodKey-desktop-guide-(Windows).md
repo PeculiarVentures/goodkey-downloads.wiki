@@ -220,6 +220,9 @@ To create a demo file named `data.ps1` for signing, follow these steps:
   # Sample PowerShell script
   Write-Output "This is a sample script for signing."
   ```
+> [!NOTE]
+>**Note:** 
+The file cannot be empty. If it is empty, we will not be able to sign it.
 
 3. **Save the File:**
 

@@ -11,7 +11,7 @@
 | **GoodKey.CLI (Win) - CNG**     | **Sign**   | ✅        | ✅      | ✅    | -       |
 |                                | **Encrypt**| ✅        | -       | -     | ✅      |
 
-### Legend:
+ Legend:
 - ✅ - Supported and tested  
 - ❌ - Not supported  
 - ❓ - Uncertain / Needs verification  

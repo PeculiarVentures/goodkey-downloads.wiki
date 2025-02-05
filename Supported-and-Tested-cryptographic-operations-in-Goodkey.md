@@ -2,7 +2,7 @@
 
 | Component                     | Operation  | RSA PKCS1 | RSA PSS | RSA OAEP | ECDSA | ECDH |
 |--------------------------------|------------|-----------|---------|---------|-------|------|
-| **Outlook**                    | **Sign**   | ✅        | -       | -       | ❓    | -    |
+| **Outlook**                    | **Sign**   | ✅        | -       | -       | ✅     | -    |
 |                                | **Encrypt**| ✅        | -       | -       | -     | -    |
 | **Acrobat (PKCS11)**           | **Sign**   | ✅        | ❌      | -       | ❌    | -    |
 |                                | **Encrypt**| ✅        | -       | ❌      | -     | -    |

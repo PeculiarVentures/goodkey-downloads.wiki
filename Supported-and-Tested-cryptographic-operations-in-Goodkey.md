@@ -1,17 +1,21 @@
-| Component                     | Operation  | RSA PKCS1 | RSA PSS | ECDSA | RSA OAEP |
-|--------------------------------|------------|-----------|---------|-------|---------|
-| **Acrobat (PKCS11)**           | **Sign**   | ✅        | ❌      | ❌    | -       |
-|                                | **Encrypt**| ✅        | -       | -     | ❌      |
-| **GPG (PKCS11)**               | **Sign**   | ✅        | ❌      | ❓    | -       |
-|                                | **Encrypt**| ✅        | -       | -     | ❌      |
-| **CNG (Windows) - Signtool**   | **Sign**   | ✅        | ❌      | ✅    | -       |
-|                                | **Encrypt**| ❌        | -       | -     | ✅      |
-| **GoodKey.CLI (Win/Mac) - PKCS11** | **Sign**   | ✅    | ✅      | ✅    | -       |
-|                                    | **Encrypt**| ✅    | -       | -     | ✅      |
-| **GoodKey.CLI (Win) - CNG**     | **Sign**   | ✅        | ✅      | ✅    | -       |
-|                                | **Encrypt**| ✅        | -       | -     | ✅      |
 
- Legend:
+
+| Component                     | Operation  | RSA PKCS1 | RSA PSS | RSA OAEP | ECDSA | ECDH |
+|--------------------------------|------------|-----------|---------|---------|-------|------|
+| **Outlook**                    | **Sign**   | ✅        | -       | -       | ❓    | -    |
+|                                | **Encrypt**| ✅        | -       | -       | -     | -    |
+| **Acrobat (PKCS11)**           | **Sign**   | ✅        | ❌      | -       | ❌    | -    |
+|                                | **Encrypt**| ✅        | -       | ❌      | -     | -    |
+| **GPG (PKCS11)**               | **Sign**   | ✅        | ❌      | -       | ❓    | -    |
+|                                | **Encrypt**| ✅        | -       | ❌      | -     | -    |
+| **CNG (Windows) - Signtool**   | **Sign**   | ✅        | ❌      | -       | ✅    | -    |
+|                                | **Encrypt**| ❌        | -       | ✅      | -     | -    |
+| **GoodKey.CLI (Win/Mac) - PKCS11** | **Sign**   | ✅    | ✅      | -       | ✅    | -    |
+|                                    | **Encrypt**| ✅    | -       | ✅      | -     | -    |
+| **GoodKey.CLI (Win) - CNG**     | **Sign**   | ✅        | ✅      | -       | ✅    | -    |
+|                                | **Encrypt**| ✅        | -       | ✅      | -     | -    |
+
+### Legend:
 - ✅ - Supported and tested  
 - ❌ - Not supported  
 - ❓ - Uncertain / Needs verification  

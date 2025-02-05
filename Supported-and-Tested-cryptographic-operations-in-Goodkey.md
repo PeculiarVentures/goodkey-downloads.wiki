@@ -14,7 +14,7 @@
 |                                    | **Encrypt**| ✅    | -       | ✅      | -     | -    |
 | **GoodKey.CLI (Win) - CNG**     | **Sign**   | ✅        | ✅      | -       | ✅    | -    |
 |                                | **Encrypt**| ✅        | -       | ✅      | -     | -    |
-| **GoodKey (Win) - Signtool(GitHub)**    | **Sign**   | ✅        | -       | -       | ✅    | -    |
+| **GoodKey Signtool Github action (Windows)**    | **Sign**   | ✅        | -       | -       | ✅    | -    |
 |                                | **Encrypt**| ✅        | -       | -       | -     | -    |
 
  Legend:

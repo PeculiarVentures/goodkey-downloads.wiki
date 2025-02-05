@@ -1,4 +1,4 @@
-### Supported and Tested Cryptographic Operations
+
 
 | Component                     | Operation  | RSA PKCS1 | RSA PSS | RSA OAEP | ECDSA | ECDH |
 |--------------------------------|------------|-----------|---------|---------|-------|------|
@@ -17,7 +17,7 @@
 | **GoodKey (Win) - Signtool(GitHub)**    | **Sign**   | ✅        | -       | -       | ✅    | -    |
 |                                | **Encrypt**| ✅        | -       | -       | -     | -    |
 
-### Legend:
+ Legend:
 - ✅ - Supported and tested  
 - ❌ - Not supported  
 - ❓ - Uncertain / Needs verification  

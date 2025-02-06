@@ -1,4 +1,4 @@
-# Setting Execution Policy and Running PowerShell Scripts on Windows
+### Setting Execution Policy and Running PowerShell Scripts on Windows
 
 To run PowerShell scripts that are not digitally signed, you need to change the execution policy temporarily. Follow these steps to allow script execution and run your script successfully.
 

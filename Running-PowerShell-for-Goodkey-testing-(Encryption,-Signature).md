@@ -56,6 +56,8 @@ Enter certificate number:
 ```
 - Enter certificate number: 0 
 
+Expected Output:
+
 ```bash
 Encrypting message using certificate: C=US, O=GoodKey, CN=Wind RSA enc
 Encryption successful: C:\Users\OlhaBilan\Desktop\Power Shell\test-encrypted.cms
@@ -97,6 +99,8 @@ Enter certificate number to sign the test file:
 ```
 - Enter certificate number to sign the test file: 1
 
+Expected Output:
+
 ```bash
 Selected certificate: C=US, O=GoodKey, CN=Wind code sign
 
@@ -109,6 +113,7 @@ Select hash algorithm number or press Enter for SHA256:
 ```
 - Enter 1
 
+Expected Output:
 ```bash
 Using algorithm: SHA256
 

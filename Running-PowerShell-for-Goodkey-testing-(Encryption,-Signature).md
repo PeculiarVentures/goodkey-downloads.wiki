@@ -3,7 +3,8 @@
 To run PowerShell scripts that are not digitally signed, you need to change the execution policy temporarily. Follow these steps to allow script execution and run your script successfully.
 
 1. **Download the Scripts** 
- 
+
+    [Scripts ](https://github.com/PeculiarVentures/goodkey-downloads/tree/main/scripts)
 
 2. **Open PowerShell as Administrator**
 - Press `Win + S` and type **PowerShell**.

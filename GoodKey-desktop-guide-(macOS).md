@@ -207,7 +207,7 @@ For example: [doc_for_signing.pdf](https://github.com/user-attachments/files/178
 > Use S/MIME certificates for signing and encryption during testing.  
 > Do not create multiple certificates for one key (Adobe displays only one per key).
 > Store one key for one certificate for signing in Adobe Acrobat Reader.
-> Use RSA - 256 for key creation
+> Use RSA - 256 for key creation.
  
 
 ## Using `pkcs11-tool`

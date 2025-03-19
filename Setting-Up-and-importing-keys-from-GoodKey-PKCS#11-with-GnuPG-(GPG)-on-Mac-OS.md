@@ -30,7 +30,8 @@ scdaemon-program /opt/homebrew/bin/gnupg-pkcs11-scd
 pinentry-program /opt/homebrew/bin/pinentry-mac
 ```
 
-> **Note**: It is important that the paths to the files are valid. You can use the `whereis` command to determine the correct path.
+> [!NOTE]
+> It is important that the paths to the files are valid. You can use the `whereis` command to determine the correct path.
 
 ```bash
 whereis gnupg-pkcs11-scd
@@ -111,7 +112,64 @@ Please try command "openpgp" if the listing does not look correct
 ```
 ## Import the key into GnuPG
 
-You can import your keys using the `gpg` command.
+> [!NOTE]
+> In order to import keys, you need to log in to GoodKey account
+
+1. **Initiate the Registration Process:**
+
+  ```bash
+  gkutils auth register
+  ```
+
+2. **Authenticate via Browser:**
+
+  - A browser window will open automatically.
+  - Log in to your GoodKey account.
+  - Authorize the client when prompted.
+  - Approve any prompts to open the application from the browser.
+
+ 3. **Complete Registration:**
+   - Return to the terminal.
+  - The client should now be registered and authenticated.
+
+ 4. **Verifying Authentication**
+
+After registration, check the authentication status again:
+```bash
+gkutils auth status
+```
+
+**Expected Output:**
+```bash
+Authenticated as:
+  ID:         fc02a79e-280e-4e8e-aacc-81b1cf37ccdb
+  First Name: Stepan
+  Last Name:  Miroshin
+  Email:      microshine@peculiarventures.com
+```
+
+ 5. **Listing Available Keys**
+To view all keys associated with your account:
+
+```bash
+gkutils key list
+```
+
+Sample Output:
+```bash
+Keys:
+  ID:      021c9cf9-c9f3-4da6-b948-ae2c501b9fbd
+  Name:    RSA 2048
+  Type:    rsa2048
+  Status:  active
+
+  ID:      22db28de-ef40-4d10-8f0d-013750883ce9
+  Name:    EC P-256
+  Type:    ecP256
+  Status:  active
+```
+
+ 6. **Import your keys using the `gpg` command.**
 
 ```bash
 gpg --expert --full-generate-key

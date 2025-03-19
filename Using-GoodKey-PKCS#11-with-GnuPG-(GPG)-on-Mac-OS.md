@@ -1,5 +1,3 @@
-# Using GoodKey PKCS#11 with GnuPG (GPG) on Mac OS X
-
 ## Install GnuPG
 
 First, you need to install GnuPG and its dependencies. You can do this using
@@ -17,13 +15,13 @@ Homebrew, a package manager for macOS.
 ```bash
 brew install gnupg gnupg-pkcs11-scd pinentry-mac
 ```
-## Set up GPG agent
+1. **Set up GPG agent**
 
 GnuPG uses a program called `gpg-agent` to manage your keys and perform
 cryptographic operations. You need to configure `gpg-agent` to use the GoodKey
 PKCS#11 module.
 
-### Configure `gpg-agent`
+2. **Configure `gpg-agent`**
 
 Create or edit the file `~/.gnupg/gpg-agent.conf` and add the following line to it:
 
@@ -53,7 +51,7 @@ log-file /path/to/logfile.log
 debug-level guru
 ```
 
-### Configure `gnupg-pkcs11-scd`
+3. **Configure `gnupg-pkcs11-scd`**
 
 Create or edit the file `~/.gnupg/gnupg-pkcs11-scd.conf` and add the following
 line to it:
@@ -66,7 +64,7 @@ provider-goodkey-library /usr/local/lib/gkp11.so
 For more information about the configuration options, see the
 [link](https://manpages.ubuntu.com/manpages/focal/man1/gnupg-pkcs11-scd.1.html#configuration).
 
-## Reload the agent
+4. **Reload the agent**
 
 After you have made the changes to the configuration files, you need to reload
 the `gpg-agent` process. You can do this by running the following command:
@@ -74,7 +72,7 @@ the `gpg-agent` process. You can do this by running the following command:
 ```bash
 gpgconf --kill all
 ```
-## Verify the configuration
+5. **Verify the configuration**
 
 You can verify that the configuration is correct.
 

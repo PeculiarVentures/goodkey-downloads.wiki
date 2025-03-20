@@ -264,19 +264,3 @@ pub   rsa2048 2024-02-14 [SCE]
       283DFF0B947C3E995E2A0FAD451EFEF51AF5D728
 uid                      Your Name <your@email.com>
 ```
-### List the secret keys
-
-List the keys in your GnuPG keyring.
-
-```bash
-gpg --list-secret-keys
-```
-
-You should see the imported key in the list.
-
-```plaintext
-sec>  rsa2048 2024-02-14 [SCE]
-      283DFF0B947C3E995E2A0FAD451EFEF51AF5D728
-      Card serial no. = 3131 AD919926
-uid                      Your Name <your@email.com>
-```

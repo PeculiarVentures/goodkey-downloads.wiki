@@ -153,25 +153,26 @@ Authenticated as:
   Email:      microshine@peculiarventures.com
 ```
 
- 5. **Listing Available Keys**
-To view all keys associated with your account:
+ 5. **Listing Available Certificates**
+To view all certificates associated with your account:
 
 ```bash
-gkutils key list
+gkutils cert list
 ```
 
 Sample Output:
-```bash
-Keys:
-  ID:      021c9cf9-c9f3-4da6-b948-ae2c501b9fbd
-  Name:    RSA 2048
-  Type:    rsa2048
-  Status:  active
 
-  ID:      22db28de-ef40-4d10-8f0d-013750883ce9
-  Name:    EC P-256
-  Type:    ecP256
-  Status:  active
+```bash
+Certificates:
+  ID:      0ab05e8a-abba-46e7-8145-056b28985863
+  Type:    x509
+  Name:    Self-Signed for EC P-256
+  Has Key: true
+
+  ID:      88b78152-1065-49f2-a1be-9aee11e9e46a
+  Type:    x509
+  Name:    Self-Signed for RSA 2048
+  Has Key: true
 ```
 
  6. **Import your keys using the `gpg` command.**

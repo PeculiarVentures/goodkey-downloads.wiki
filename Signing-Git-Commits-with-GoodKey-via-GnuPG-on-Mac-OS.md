@@ -262,27 +262,21 @@ Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 > [!NOTE]
 > When importing the key, it is important to enter the email address to which the Git account is registered (the email used for commits)
 
-After that, you will be prompted to enter a PIN for PKCS#11 token. Enter the
-PIN. GnuPG will then import the key.
+> [!NOTE]
+> After that, you will be prompted to enter a PIN for PKCS#11 token. 
+Enter the PIN. GnuPG will then import the key.
+
+> [!NOTE]
+> For GK PIN is not really needed and if the application asks for a pin, you can enter any value
 
 ```plaintext
 pub   rsa2048 2025-03-20 [SCEA]
       0CE368B4723FDB39A58C9DB77058634E7521A871
 uid                      test name <olha.bilan@peculiarventures.com>
 ```
-Now if open Ui client Gpg Keychain you see added new key: 
+Now if open UI client Gpg Keychain you see added new key: 
 
 <img width="503" alt="image" src="https://github.com/user-attachments/assets/f97bb210-9ddc-44fe-800c-43147f06893d" />
-
-Or check the key display using the command:
-
-```plaintext
-gpg-agent --server gpg-connect-agent << EOF
-SCD LEARN
-EOF
-```
-> [!NOTE]
-> This command outputs a fragment of logs and displays the process of GPG connecting to PKCS#11.
 
 ## Commit signing
 
@@ -341,7 +335,7 @@ Utow9Mx4YROjrQn8XnT8paTe2j+P9Ams/bvrQ01Z
 
 3. **Add public key to GitHub**
 
-  - Go to GitHub settings
+  - Go to GitHub User profile settings
   - Click on SSH and GPG keys
   - Click on New GPG key
   - Paste the public key and add Title

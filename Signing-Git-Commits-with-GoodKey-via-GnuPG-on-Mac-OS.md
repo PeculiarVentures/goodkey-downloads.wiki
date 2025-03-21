@@ -149,16 +149,11 @@ gkutils auth status
 **Expected Output:**
 ```bash
 Authenticated as:
-  ID: b3c46563-61c5-4e61-a08c-0e6be6fd3090
   First Name: Olha 
   Last Name: Tests
   Email: olha.bilan@peculiarventures.com
-  Token:
-    Type: Bearer
-    Origin: https://api.goodkey.pp.ua
-  Organization:
-    ID: f34c41d7-082a-45bd-992e-893d7e4acfa1
-    Name: Git 
+  Origin: https://api.goodkey.pp.ua
+  Organization: Git 
 ```
 
  5. **Listing Available Certificates**

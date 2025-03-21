@@ -264,6 +264,8 @@ You selected this USER-ID:
 
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 ```
+> [!NOTE]
+> When importing the key, it is important to enter the email address to which the Git account is registered (the email used for commits)
 
 After that, you will be prompted to enter a PIN for PKCS#11 token. Enter the
 PIN. GnuPG will then import the key.

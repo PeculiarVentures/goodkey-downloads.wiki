@@ -1,6 +1,6 @@
 ## Install GnuPG
 
-First, you need to install GnuPG and its dependencies. You can do this using
+Need to install GnuPG and its dependencies. You can do this using
 Homebrew, a package manager for macOS.
 
 - `gnupg`: GnuPG is a complete and free implementation of the OpenPGP standard.
@@ -15,9 +15,11 @@ Homebrew, a package manager for macOS.
 ```bash
 brew install gnupg gnupg-pkcs11-scd pinentry-mac
 ```
-1. **Set up GPG agent**
+1. **Download client and Set up GPG agent**
 
-GnuPG uses a program called `gpg-agent` to manage your keys and perform
+- Follow to install flow [Gpg UI client ](https://gpgtools.org/)
+
+- GnuPG uses a program called `gpg-agent` to manage your keys and perform
 cryptographic operations. You need to configure `gpg-agent` to use the GoodKey
 PKCS#11 module.
 
@@ -175,11 +177,17 @@ Certificates:
   Name:    Self-Signed for EC P-256
   Has Key: true
 
-  ID:      88b78152-1065-49f2-a1be-9aee11e9e46a
-  Type:    x509
-  Name:    Self-Signed for RSA 2048
+  Certificates:
+  ID:      b6a14780-b0da-4de4-8306-6395c25a22a7
+  Type:    CERTIFICATE_TYPE_X509
+  Name:    Certificate for git (gpg) 
   Has Key: true
 ```
+> [!NOTE]
+> It is mandatory to check the list of certificates to ensure that a key is linked to the certificate.
+
+> [!NOTE]
+> Certificate must be with RSA algorithm. 
 
  6. **Import your keys using the `gpg` command.**
 
@@ -223,12 +231,12 @@ Select the key you want to import by entering the corresponding number. The appl
 Possible actions for this RSA key: Sign Certify Encrypt Authenticate
 Current allowed actions:
 
-   (0) Finished
+   (Q) Finished
 
-Your selection? 0
+Your selection? Q
 ```
 
-Select `0` (Finished) to continue. Then, you will be prompted to specify how long the key should be valid.
+Select `Q` (Finished) to continue. Then, you will be prompted to specify how long the key should be valid.
 
 ```plaintext
 Please specify how long the key should be valid.
@@ -247,11 +255,12 @@ After that, you will be prompted to enter a User ID for the key.
 ```plaintext
 GnuPG needs to construct a user ID to identify your key.
 
-Real name: Your Name
-Email address: your@email.com
-Comment:
+Real name: Test name 
+Email address: 
+olha.bilan@peculiarventures.com
+Comment: 
 You selected this USER-ID:
-    "Your Name <your@email.com>"
+    "Test name <olha.bilan@peculiarventures.com>"
 
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 ```
@@ -260,7 +269,96 @@ After that, you will be prompted to enter a PIN for PKCS#11 token. Enter the
 PIN. GnuPG will then import the key.
 
 ```plaintext
-pub   rsa2048 2024-02-14 [SCE]
-      283DFF0B947C3E995E2A0FAD451EFEF51AF5D728
-uid                      Your Name <your@email.com>
+pub   rsa2048 2025-03-20 [SCEA]
+      0CE368B4723FDB39A58C9DB77058634E7521A871
+uid                      test name <olha.bilan@peculiarventures.com>
 ```
+Now if open Ui client Gpg Keychain you see added new key: 
+
+<img width="503" alt="image" src="https://github.com/user-attachments/assets/f97bb210-9ddc-44fe-800c-43147f06893d" />
+
+Or check the key display using the command:
+
+```plaintext
+gpg-agent --server gpg-connect-agent << EOF
+SCD LEARN
+EOF
+```
+> [!NOTE]
+> This command outputs a fragment of logs and displays the process of GPG connecting to PKCS#11.
+
+## Commit signing
+
+1. **Setup GPG key**
+
+- Get list of GPG keys --list-keys
+
+```sh
+gpg --list-keys
+```
+Example:
+```sh
+uid           [ expired] GPGTools Team <team@gpgtools.org>
+uid           [ expired] [jpeg image of size 6329]
+
+pub   rsa4096 2020-05-04 [SC] [expired: 2024-05-03]
+      B97E9964ACAD1907970D37CC8A9E3745558E41AF
+uid           [ expired] GPGTools Support <support@gpgtools.org>
+
+pub   rsa2048 2025-03-20 [SCEA]
+      0CE368B4723FDB39A58C9DB77058634E7521A871
+uid           [ultimate] test name <olha.bilan@peculiarventures.com>
+
+```
+
+2. **Export public key**
+
+```sh
+gpg --armor --export [ID_key]
+```
+Example:
+
+```sh
+gpg --armor --export 0CE368B4723FDB39A58C9DB77058634E7521A871
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mQENBGfcDjMBCADAIKM56WDqm/qwgjHh3sQWv+NBN/pgHn2Z5eprCeGx+OWrVTif
+ksFKcICn8vDHd7PEbDGLpRGNC4q8/UE2X50OjOmlVJO0r3gJ6w3MhLvmVWbPLG/J
+kpf4xj6BcZSJVD7AaocJBf7MZO/+yrxUSPYJSY4bwUwy6s40UM8tAb4sC+6gct5l
+1YXFhu92C95BktAzw/IS+EOl6D3cBhQsTw9oIzRTjBvUqLm4lLdoQvfKkvpU4WWu
+ZJsYN4Z3iuDgFrcwryPb+MrMw9z+2Y/uwwTxq2SrV7WZDwfzabSzr3zKBxYkAY0r
+vEvq0sKghcsIUYCI7Yj7dGmaEXHOrYyHO95dABEBAAG0K3Rlc3QgbmFtZSA8b2xo
+YS5iaWxhbkBwZWN1bGlhcnZlbnR1cmVzLmNvbT6JAU4EEwEIADgWIQQM42i0cj/b
+OaWMnbdwWGNOdSGocQUCZ9wOMwIbLwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgAAK
+CRBwWGNOdSGocXhgB/9AHoAUW8SCK1dLa0ggNqcvMD6WqwjX9w/iyIfShGuUAvXT
+5ezfHZW7zePP1/10dSwEHQ1AdDlI2zGZ8JNPd0NaLvSlAQ0ZlpKsoRbCKOt2YaZQ
+Oci44fTyj4xPih7PJlHXTKo3DmsDj6d+LOfFWvPTZLSNuFfyrglcuRtvud/RMYnK
+rx348RyymoyVn9p8J4yIXXH9yPjnkgecuL+37xsGvMXdc724b0al5GU3COV54OTn
+XGeIR7D8vkEFKlaeEdi4kaiQAgKhFDnEyGYf/AIASeT2ZlJ3q6NAWzX1iFY+3icu
+Utow9Mx4YROjrQn8XnT8paTe2j+P9Ams/bvrQ01Z
+=H8Eu
+-----END PGP PUBLIC KEY BLOCK-----
+```
+- Copy all PUBLIC KEY BLOCK
+
+3. **Add public key to GitHub**
+
+  - Go to GitHub settings
+  - Click on SSH and GPG keys
+  - Click on New GPG key
+  - Paste the public key and add Title
+  - Click on button Add GPG key
+  - Confirm access ( enter your password ) 
+
+4. **Configure Git to use GPG key**
+
+```sh
+git config --global commit.gpgsign true
+git config --global user.signingkey [ID_key]
+```
+5. **Add new commit to repository** 
+6. **Verify that your commit was signed with the committer's verified signature**
+
+Example:
+
+<img width="1282" alt="image" src="https://github.com/user-attachments/assets/1f3adc7f-8e11-4d7f-835a-81ed70ba1526" />

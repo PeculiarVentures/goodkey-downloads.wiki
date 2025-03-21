@@ -117,6 +117,9 @@ Please try command "openpgp" if the listing does not look correct
 > [!NOTE]
 > In order to import keys, you need to log in to GoodKey account
 
+> [!NOTE]
+> For signing Git commits with GoodKey via GnuPG we use only Algorithm RSASSA_PKCS1_2048_SHA256 (Signing)
+
 1. **Initiate the Registration Process:**
 
   ```bash

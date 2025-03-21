@@ -336,7 +336,8 @@ Utow9Mx4YROjrQn8XnT8paTe2j+P9Ams/bvrQ01Z
 =H8Eu
 -----END PGP PUBLIC KEY BLOCK-----
 ```
-- Copy all PUBLIC KEY BLOCK
+> [!NOTE]
+> Copy all PUBLIC KEY BLOCK
 
 3. **Add public key to GitHub**
 

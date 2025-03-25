@@ -185,11 +185,9 @@ Sample Output:
 
 
 
-# Guide to integrating GoodKey and GitHub via SSH
+-----
 
-
-
-## ✅ Registering an application on GoodKey
+## Registering an application on GoodKey
 
 1. **Start registration in the terminal:**
 

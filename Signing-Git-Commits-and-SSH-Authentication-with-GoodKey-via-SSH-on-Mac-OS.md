@@ -180,3 +180,199 @@ Sample Output:
 <img width="1258" alt="image" src="https://github.com/user-attachments/assets/05f290ac-9a3b-4f5b-9f48-e111441bc5be" />
 
 
+
+
+
+
+
+# Guide to integrating GoodKey and GitHub via SSH
+
+
+
+## ✅ Registering an application on GoodKey
+
+1. **Start registration in the terminal:**
+
+- For the main server:
+
+```bash
+gkutils auth register
+```
+
+- For the Canary server:
+
+```bash
+gkutils auth register -e canary
+```
+
+2. **Authorize through the browser:**
+
+- A browser will open automatically.
+- Log in to GoodKey.
+- Confirm the application registration.
+
+3. **Verify successful registration:**
+
+```bash
+gkutils auth status
+```
+
+Expected result:
+
+```bash
+Authenticated as:
+  First Name: Olha
+  Last Name: Tests
+  Email: olha.bilan@peculiarventures.com
+  Origin: https://api.goodkey.pp.ua
+  Organization: Git
+```
+
+4. **View the list of available keys:**
+
+```bash
+gkutils key list
+```
+
+Example result:
+
+```bash
+Keys:
+  ID:      ee1d095a-2540-4094-87c9-20e39017c753
+  Name:    Key RSASSA_PKCS1_4096_SHA512
+  Type:    KEY_TYPE_RSA
+  Status:  KEY_STATUS_ACTIVE
+```
+
+## Registering GoodKey PKCS#11 in the SSH agent
+
+1. **Start the SSH agent (if not already running):**
+
+```bash
+eval $(ssh-agent -s)
+```
+
+2. **Add the PKCS#11 module to the SSH agent:**
+
+```bash
+ssh-add -s /usr/local/lib/gkp11.so
+```
+
+You can enter any string or just press Enter when prompted for a password.
+
+Example result:
+
+```bash
+Card added: /usr/local/lib/gkp11.so
+```
+
+> [!NOTE]
+> if an error occurs "agent refused operation" or "Could not add card "/usr/local/lib/gkp11.so": agent refused operation" - use the command:
+
+```bash
+eval $(ssh-agent)
+```
+> [!NOTE]
+> SSH agent uses SHA512 by default for RSA keys. If you use the Canary server use RSASSA_PKCS1_4096_SHA512 mechanism.
+
+Configuring SSH to work with GitHub
+
+## SSH Authorization
+
+1. **Get the public key from GoodKey:**
+
+```bash
+ssh-keygen -D /usr/local/lib/gkp11.so
+```
+
+2. **Add the obtained key to GitHub:**
+
+- Copy the output of the command above.
+- Go to **GitHub → Settings → SSH and GPG keys**.
+- Add a new key (**Authentication Key**).
+
+3. **Verify successful SSH authorization:**
+
+```bash
+ssh -T git@github.com
+```
+
+Example result:
+
+```bash
+Hi OlhaPeculiar! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+## Signing commits with an SSH key
+
+1. **Get the public key (if you haven't already):**
+
+```bash
+ssh-keygen -D /usr/local/lib/gkp11.so
+```
+2. **Save the public key to a file (e.g., `~/.ssh/goodkey.pub`):**
+
+If the module has one key:
+
+```bash
+ssh-keygen -D /usr/local/lib/gkp11.so > ~/.ssh/goodkey.pub
+```
+
+If there are multiple keys, create and insert the key manually:
+
+```bash
+touch ~/.ssh/goodkey.pub
+open ~/.ssh/goodkey.pub
+```
+
+3. **Add this public key to GitHub as a Signing Key:**
+
+- Copy the key.
+- Go to **GitHub → Settings → SSH and GPG keys**.
+- Add a new key with type **Signing Key**.
+
+4. **Configure Git to use the SSH key for signing:**
+
+Specify the key for signing:
+
+```bash
+git config --global user.signingkey ~/.ssh/goodkey.pub
+```
+
+Set the SSH signature format:
+
+```bash
+git config --global gpg.format ssh
+```
+
+Activate mandatory commit signing:
+
+```bash
+git config --global commit.gpgSign true
+```
+
+5. **Create and sign a commit:**
+
+```bash
+git commit -m "Test commit with GoodKey SSH signature"
+git push
+```
+
+6. **Verify the signature success:**
+
+- Open the repository on GitHub and make sure the commit is marked as **Verified** using the SSH key.
+
+## Cleaning SSH agent keys (optional)
+
+To remove all registered keys from the SSH agent, run:
+
+```bash
+ssh-add -D
+```
+
+## Final verification:
+
+- The SSH key has been successfully added to GitHub (for authorization and signing).
+- You can commit and push with a GoodKey signature without issues.
+- Your commits appear as verified on GitHub.
+

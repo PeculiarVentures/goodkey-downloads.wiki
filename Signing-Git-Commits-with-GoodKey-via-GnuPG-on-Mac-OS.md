@@ -149,7 +149,8 @@ After registration, check the authentication status again:
 gkutils auth status
 ```
 
-**Expected Output:**
+Expected result:
+
 ```bash
 Authenticated as:
   First Name: Olha 
@@ -166,7 +167,7 @@ To view all certificates associated with your account:
 gkutils cert list
 ```
 
-Sample Output:
+Expected result:
 
 ```bash
 Certificates:
@@ -290,7 +291,7 @@ Now if open UI client Gpg Keychain you see added new key:
 ```sh
 gpg --list-keys
 ```
-Example:
+Expected result:
 ```sh
 uid           [ expired] GPGTools Team <team@gpgtools.org>
 uid           [ expired] [jpeg image of size 6329]
@@ -310,7 +311,7 @@ uid           [ultimate] test name <olha.bilan@peculiarventures.com>
 ```sh
 gpg --armor --export [ID_key]
 ```
-Example:
+Expected result:
 
 ```sh
 gpg --armor --export 0CE368B4723FDB39A58C9DB77058634E7521A871
@@ -354,6 +355,6 @@ git config --global user.signingkey [ID_key]
 5. **Add new commit to repository** 
 6. **Verify that your commit was signed with the committer's verified signature**
 
-Example:
+Expected result:
 
 <img width="1282" alt="image" src="https://github.com/user-attachments/assets/1f3adc7f-8e11-4d7f-835a-81ed70ba1526" />

@@ -182,7 +182,7 @@ git push
 - Open the repository on GitHub and make sure the commit is marked as **Verified** using the SSH key.
 <img width="1258" alt="image" src="https://github.com/user-attachments/assets/05f290ac-9a3b-4f5b-9f48-e111441bc5be" />
 
-####Cleaning SSH agent keys (optional)
+### Cleaning SSH agent keys (optional)
 
 To remove all registered keys from the SSH agent, run:
 

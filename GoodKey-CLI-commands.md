@@ -1,6 +1,5 @@
 
 ## gkutils
-The main command 
 
 Options:
 - `-h, --help`: Display help.
@@ -46,15 +45,15 @@ gkutils auth status
 ```bash
 gkutils auth unregister
 ```
-### gkutils cert
+## gkutils cert
 Manage certificates.
 
-#### Options:
+Options:
 - `-h, --help`: Display help.
 - `info`: Show certificate information.
 - `list`: List all certificates.
 
-#### Examples:
+Examples:
 
 ```bash
 gkutils cert info -i <certificate_ID>
@@ -62,16 +61,16 @@ gkutils cert info -i <certificate_ID>
 ```bash
 gkutils cert list
 ```
-### gkutils key
+## gkutils key
 Manage keys.
 
-#### Options:
+Options:
 - `-h, --help`: Display help.
 - `info`: Get information about a key.
 - `list`: List all keys.
 - `sign`: Sign a file or message using a specified key.
 
-#### Examples:
+Examples:
 
 ```bash
 gkutils key info -i <key_ID>
@@ -82,16 +81,16 @@ gkutils key list
 ```bash
 gkutils key sign --key <key_ID> --message "message"
 ```
-### gkutils integration
+## gkutils integration
 Manage GoodKey integrations with external applications.
 
-#### Options:
+Options:
 - `-h, --help`: Display help.
 - `add`: Add a GoodKey integration.
 - `list`: List all available integrations.
 - `remove`: Remove a GoodKey integration.
 
-#### Examples:
+Examples:
 
 ```bash
 gkutils integration add <integration_name>
@@ -102,15 +101,15 @@ gkutils integration list
 ```bash
 gkutils integration remove <integration_name>
 ```
-### gkutils log
+## gkutils log
 Change the log level.
 
-#### Options:
+Options:
 - `-d, --debug`: Enable debug mode.
 - `-h, --help`: Display help.
 - `-l, --level`: Set the log level (default "fatal").
 
-#### Examples:
+Examples:
 
 ```bash
 gkutils log --level debug

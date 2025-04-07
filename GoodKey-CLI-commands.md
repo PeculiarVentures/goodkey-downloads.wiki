@@ -1,29 +1,29 @@
 
-### gkutils
+## gkutils
 The main command 
 
-#### Options:
+Options:
 - `-h, --help`: Display help.
 - `-v, --version`: Get the version of the GoodKey service.
 
-#### Examples:
+Examples:
 ```bash
 gkutils --help
 ```
 ```bash
 gkutils --version
 ```
-### gkutils auth
+## gkutils auth
 Manage authentication and connection to the GoodKey service.
 
-#### Options:
+Options:
 - `-h, --help`: Display help.
 - `refresh`: Refresh the current authentication token.
 - `register`: Register the application to the GoodKey service.
 - `status`: Check the current authentication status.
 - `unregister`: Remove the application's connection.
 
-#### Examples:
+Examples:
 
 ```bash
 gkutils auth refresh

@@ -17,6 +17,10 @@ brew install gnupg gnupg-pkcs11-scd pinentry-mac
 ```
 1. **Download client and Set up GPG agent**
 
+> [!NOTE]
+> Error: "gnupg@2.2 has been disabled because it is a versioned formula! It was disabled on 2025-04-01", it's still possible to install the agent via brew. However, importing the key into GnuPG will need to follow step 13. If you install the agent using the Mac application from https://gpgtools.org/, the key import will go through step 14, as explained in the guide.
+
+
 - Follow to install flow [Gpg UI client ](https://gpgtools.org/)
 
 - GnuPG uses a program called `gpg-agent` to manage your keys and perform

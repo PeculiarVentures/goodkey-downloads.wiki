@@ -27,59 +27,13 @@ brew install gnupg gnupg-pkcs11-scd pinentry-mac
 cryptographic operations. You need to configure `gpg-agent` to use the GoodKey
 PKCS#11 module.
 
-2. **Configure `gpg-agent`**
-
-Create or edit the file `~/.gnupg/gpg-agent.conf` and add the following line to it:
-
-```plaintext
-scdaemon-program /opt/homebrew/bin/gnupg-pkcs11-scd
-pinentry-program /opt/homebrew/bin/pinentry-mac
-```
-
-> [!NOTE]
-> It is important that the paths to the files are valid. You can use the `whereis` command to determine the correct path.
+2. **Integration gpg-agent**
 
 ```bash
-whereis gnupg-pkcs11-scd
-whereis pinentry-mac
+gkutils integration add gpg
 ```
 
-For example, the output might look like this:
-
-```bash
-gnupg-pkcs11-scd: /opt/homebrew/bin/gnupg-pkcs11-scd /opt/homebrew/share/man/man1/gnupg-pkcs11-scd.1
-pinentry-mac: /opt/homebrew/bin/pinentry-mac /opt/homebrew/share/man/man1/pinentry-mac.1
-```
-
-For debugging purposes, you can also add the following line to the file:
-
-```plaintext
-log-file /path/to/logfile.log
-debug-level guru
-```
-
-3. **Configure `gnupg-pkcs11-scd`**
-
-Create or edit the file `~/.gnupg/gnupg-pkcs11-scd.conf` and add the following
-line to it:
-
-```plaintext
-providers goodkey
-provider-goodkey-library /usr/local/lib/gkp11.so
-```
-
-For more information about the configuration options, see the
-[link](https://manpages.ubuntu.com/manpages/focal/man1/gnupg-pkcs11-scd.1.html#configuration).
-
-4. **Reload the agent**
-
-After you have made the changes to the configuration files, you need to reload
-the `gpg-agent` process. You can do this by running the following command:
-
-```bash
-gpgconf --kill all
-```
-5. **Verify the configuration**
+3. **Verify the configuration**
 
 You can verify that the configuration is correct.
 
@@ -362,3 +316,59 @@ git config --global user.signingkey [ID_key]
 Expected result:
 
 <img width="1282" alt="image" src="https://github.com/user-attachments/assets/1f3adc7f-8e11-4d7f-835a-81ed70ba1526" />
+
+## Troubleshooting tips
+You can do integration gpg-agent of another way 
+
+1. **Configure `gpg-agent`**
+
+Create or edit the file `~/.gnupg/gpg-agent.conf` and add the following line to it:
+
+```plaintext
+scdaemon-program /opt/homebrew/bin/gnupg-pkcs11-scd
+pinentry-program /opt/homebrew/bin/pinentry-mac
+```
+
+> [!NOTE]
+> It is important that the paths to the files are valid. You can use the `whereis` command to determine the correct path.
+
+```bash
+whereis gnupg-pkcs11-scd
+whereis pinentry-mac
+```
+
+For example, the output might look like this:
+
+```bash
+gnupg-pkcs11-scd: /opt/homebrew/bin/gnupg-pkcs11-scd /opt/homebrew/share/man/man1/gnupg-pkcs11-scd.1
+pinentry-mac: /opt/homebrew/bin/pinentry-mac /opt/homebrew/share/man/man1/pinentry-mac.1
+```
+
+For debugging purposes, you can also add the following line to the file:
+
+```plaintext
+log-file /path/to/logfile.log
+debug-level guru
+```
+
+2. **Configure `gnupg-pkcs11-scd`**
+
+Create or edit the file `~/.gnupg/gnupg-pkcs11-scd.conf` and add the following
+line to it:
+
+```plaintext
+providers goodkey
+provider-goodkey-library /usr/local/lib/gkp11.so
+```
+
+For more information about the configuration options, see the
+[link](https://manpages.ubuntu.com/manpages/focal/man1/gnupg-pkcs11-scd.1.html#configuration).
+
+3. **Reload the agent**
+
+After you have made the changes to the configuration files, you need to reload
+the `gpg-agent` process. You can do this by running the following command:
+
+```bash
+gpgconf --kill all
+```

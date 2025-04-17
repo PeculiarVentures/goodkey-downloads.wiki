@@ -176,7 +176,7 @@ There are 2 ways to import the key (depending on the gpg version. 14 way works o
 > [!NOTE]
 > To proceed, you’ll need the keygrip (also referred to as KEY-FRIEDNLY) of the key stored on your smart card or token.
 
-How to find the keygrip:
+* How to find the keygrip:
 Run the following command in your terminal:
 
 ```bash
@@ -190,11 +190,12 @@ This will return details about the keys available on your smart card or token. L
 gnupg-pkcs11-scd[3059]: chan_0 -> S KEY-FRIEDNLY 7975EAEADAAC37CD9817A7BACE13C5376F2B33EB /CN=Test certificate/O=GoodKey/C=US/emailAddress=olha.bilan@peculiarventures.com on GoodKey Token
 ```
 In this example, the keygrip is:7975EAEADAAC37CD9817A7BACE13C5376F2B33EB
-Copy your keygrip — you’ll need to enter it in the next step.
 
-When prompted: Enter the keygrip - Paste the keygrip value you copied earlier. 
+* Copy your keygrip — you’ll need to enter it in the next step.
 
-Next, you'll see a list of capabilities the key can have:
+* When prompted: Enter the keygrip - Paste the keygrip value you copied earlier. 
+
+* Next, you'll see a list of capabilities the key can have:
 
 ```plaintext
 Possible actions for a RSA key: Sign Certify Encrypt Authenticate 
@@ -207,9 +208,10 @@ Current allowed actions: Sign Certify Encrypt
 
 Your selection? Q
 ```
-You can choose to enable or disable specific capabilities, but if you're fine with the current settings, just type Q to continue.
+* You can choose to enable or disable specific capabilities, but if you're fine with the current settings, just type Q to continue.
 
-How long the key should be valid:
+* How long the key should be valid:
+
 ```bash
 Please specify how long the key should be valid.
          0 = key does not expire
@@ -219,9 +221,9 @@ Please specify how long the key should be valid.
       <n>y = key expires in n years
 Key is valid for? 
 ```
-Enter your desired validity period. Or just 0
+* Enter your desired validity period. Or just 0
 
-Finally, you’ll be prompted to enter a User ID for the key.
+* Finally, you’ll be prompted to enter a User ID for the key.
 
 ```plaintext
 GnuPG needs to construct a user ID to identify your key.
@@ -235,7 +237,7 @@ You selected this USER-ID:
 
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 ```
-After you enter O you have such result 
+* After you enter O you have such result 
 
 ```plaintext
 gpg: revocation certificate stored as '/Users/olha/.gnupg/openpgp-revocs.d/20AC74E883F557901AB712610432EF124BECFEF3.rev'
@@ -245,6 +247,9 @@ pub   rsa2048 2025-04-17 [SCE]
       20AC74E883F557901AB712610432EF124BECFEF3
 uid                      test name <test@test.com>
 ```
+* Now if open UI client Gpg Keychain you see added new key: 
+
+<img width="503" alt="image" src="https://github.com/user-attachments/assets/f97bb210-9ddc-44fe-800c-43147f06893d" />
 
 ------
 
@@ -257,7 +262,7 @@ Available keys:
 Your selection? 1
 ```
 
-Select the key you want to import by entering the corresponding number. The application will then ask you to specify the actions that the key can perform.
+* Select the key you want to import by entering the corresponding number. The application will then ask you to specify the actions that the key can perform.
 
 ```plaintext
 Possible actions for this RSA key: Sign Certify Encrypt Authenticate
@@ -268,7 +273,7 @@ Current allowed actions:
 Your selection? Q
 ```
 
-Select `Q` (Finished) to continue. Then, you will be prompted to specify how long the key should be valid.
+* Select `Q` (Finished) to continue. Then, you will be prompted to specify how long the key should be valid.
 
 ```plaintext
 Please specify how long the key should be valid.
@@ -282,7 +287,7 @@ Key does not expire at all
 Is this correct? (y/N) y
 ```
 
-After that, you will be prompted to enter a User ID for the key.
+* After that, you will be prompted to enter a User ID for the key.
 
 ```plaintext
 GnuPG needs to construct a user ID to identify your key.
@@ -311,7 +316,7 @@ pub   rsa2048 2025-03-20 [SCEA]
       0CE368B4723FDB39A58C9DB77058634E7521A871
 uid                      test name <olha.bilan@peculiarventures.com>
 ```
-Now if open UI client Gpg Keychain you see added new key: 
+* Now if open UI client Gpg Keychain you see added new key: 
 
 <img width="503" alt="image" src="https://github.com/user-attachments/assets/f97bb210-9ddc-44fe-800c-43147f06893d" />
 

@@ -253,7 +253,9 @@ uid                      test name <test@test.com>
 
 ------
 
-### After selecting `14` (Existing key from card), the application will display the available keys on the PKCS#11 device, allowing you to choose one.
+### After selecting `14` (Existing key from card)
+
+* Application will display the available keys on the PKCS#11 device, allowing you to choose one.
 
 ```plaintext
 Card serial number: D27600012401115031311D8D639F1111

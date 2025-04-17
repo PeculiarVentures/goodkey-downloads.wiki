@@ -1,4 +1,4 @@
- ## Check (Install) OpenSSL
+1. **Check (Install) OpenSSL**
 First, ensure OpenSSL is installed and up to date.
 
 ```bash
@@ -14,7 +14,7 @@ If OpenSSL is not installed, use Homebrew:
 ```bash
 brew install openssl
 ```
-## Install libp11 via Homebrew
+2. **Install libp11 via Homebrew**
 ```bash
 brew install libp11
 ```
@@ -42,11 +42,11 @@ Expected result:
 Loaded: (pkcs11) pkcs11 engine
      [ available ]
 ```
-## Create a File to Sign
+3. **Create a File to Sign**
 ```bash
 touch bootloader.efi
 ```
-## Authenticate and Check Available Keys
+4. **Authenticate and Check Available Keys**
 Сheck the authentication status in Goodkey 
 ```bash
 gkutils auth status
@@ -72,7 +72,7 @@ Keys:
   Type:    KEY_TYPE_RSA
   Status:  KEY_STATUS_ACTIVE
 ```
-## List all private keys available on the GoodKey device via PKCS#11-module
+5. **List all private keys available on the GoodKey device via PKCS#11-module**
 ```bash
 pkcs11-tool --module /usr/local/lib/gkp11.so -O --type privkey
 ```
@@ -87,7 +87,7 @@ Private Key Object; RSA
   Allowed mechanisms: RSA-PKCS
   uri:        pkcs11:model=GoodKey;manufacturer=PeculiarVentures;serial=98b7a470d1644f64;token=GoodKey%20Token;id=%8ac8c12856417d019a93fc17bcd6ef721ec7449a;object=Key%20RSASSA_PKCS1_4096_SHA512;type=private
 ```
-## Prepare Environment and Sign the File
+6. **Prepare Environment and Sign the File**
 Set environment variables before signing:
 ```bash
 export PKCS11_MODULE_PATH=/usr/local/lib/gkp11.so
@@ -101,7 +101,7 @@ openssl dgst -sha256 -engine pkcs11 -keyform engine \
   -out bootloader.efi.sig bootloader.efi
 ```
 
-## Verify Signature
+7. **Verify Signature**
 You can verify that the file was signed (depending on format) with either openssl or using the gkutils verify command if available.
 
 

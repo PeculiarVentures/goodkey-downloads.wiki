@@ -1,20 +1,4 @@
-## Install GnuPG
 
-Need to install GnuPG and its dependencies. You can do this using
-Homebrew, a package manager for macOS.
-
-- `gnupg`: GnuPG is a complete and free implementation of the OpenPGP standard.
-  It allows you to encrypt and sign your data and communications.
-- `gnupg-pkcs11-scd`: This is a plugin for GnuPG, which allows it to use PKCS#11
-  (a standard for interfacing with cryptographic tokens such as smart cards) for
-  operations.
-- `pinentry-mac`: This is a macOS-specific program that allows GnuPG to prompt
-  the user for passwords when needed. It integrates with the macOS keychain and
-  supports the Mac's secure password entry system.
-
-```bash
-brew install gnupg gnupg-pkcs11-scd pinentry-mac
-```
 1. **Download client and Set up GPG agent**
 
 > [!NOTE]
@@ -146,7 +130,16 @@ Certificates:
 > [!NOTE]
 > Certificate must be with RSA algorithm. 
 
- 6. **Import your keys using the `gpg` command.**
+6. **Reload the agent**
+
+After you have made the changes to the configuration files, you need to reload
+the `gpg-agent` process. You can do this by running the following command:
+
+```bash
+gpgconf --kill all
+```
+
+ 7. **Import your keys using the `gpg` command.**
 
 ```bash
 gpg --expert --full-generate-key
@@ -319,6 +312,23 @@ Expected result:
 
 ## Troubleshooting tips
 You can do integration gpg-agent of another way 
+## Install GnuPG
+
+Need to install GnuPG and its dependencies. You can do this using
+Homebrew, a package manager for macOS.
+
+- `gnupg`: GnuPG is a complete and free implementation of the OpenPGP standard.
+  It allows you to encrypt and sign your data and communications.
+- `gnupg-pkcs11-scd`: This is a plugin for GnuPG, which allows it to use PKCS#11
+  (a standard for interfacing with cryptographic tokens such as smart cards) for
+  operations.
+- `pinentry-mac`: This is a macOS-specific program that allows GnuPG to prompt
+  the user for passwords when needed. It integrates with the macOS keychain and
+  supports the Mac's secure password entry system.
+
+```bash
+brew install gnupg gnupg-pkcs11-scd pinentry-mac
+```
 
 1. **Configure `gpg-agent`**
 
@@ -364,11 +374,3 @@ provider-goodkey-library /usr/local/lib/gkp11.so
 For more information about the configuration options, see the
 [link](https://manpages.ubuntu.com/manpages/focal/man1/gnupg-pkcs11-scd.1.html#configuration).
 
-3. **Reload the agent**
-
-After you have made the changes to the configuration files, you need to reload
-the `gpg-agent` process. You can do this by running the following command:
-
-```bash
-gpgconf --kill all
-```

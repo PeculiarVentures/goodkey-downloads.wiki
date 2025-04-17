@@ -164,9 +164,91 @@ Please select what kind of key you want:
   (11) ECC (set your own capabilities)
   (13) Existing key
   (14) Existing key from card
-Your selection? 14
+Your selection? 
 ```
-After selecting `14` (Existing key from card), the application will display the available keys on the PKCS#11 device, allowing you to choose one.
+
+There are 2 ways to import the key (depending on the gpg version. 14 way works on gpg (GnuPG) 2.2.41)
+
+------
+
+### After selecting `13` (Existing key from card)
+
+> [!NOTE]
+> To proceed, you’ll need the keygrip (also referred to as KEY-FRIEDNLY) of the key stored on your smart card or token.
+
+How to find the keygrip:
+Run the following command in your terminal:
+
+```bash
+gpg-agent --server gpg-connect-agent << EOF
+SCD LEARN
+EOF
+```
+This will return details about the keys available on your smart card or token. Look for a line like this in the output:
+
+```bash
+gnupg-pkcs11-scd[3059]: chan_0 -> S KEY-FRIEDNLY 7975EAEADAAC37CD9817A7BACE13C5376F2B33EB /CN=Test certificate/O=GoodKey/C=US/emailAddress=olha.bilan@peculiarventures.com on GoodKey Token
+```
+In this example, the keygrip is:7975EAEADAAC37CD9817A7BACE13C5376F2B33EB
+Copy your keygrip — you’ll need to enter it in the next step.
+
+When prompted: Enter the keygrip - Paste the keygrip value you copied earlier. 
+
+Next, you'll see a list of capabilities the key can have:
+
+```plaintext
+Possible actions for a RSA key: Sign Certify Encrypt Authenticate 
+Current allowed actions: Sign Certify Encrypt 
+
+   (S) Toggle the sign capability
+   (E) Toggle the encrypt capability
+   (A) Toggle the authenticate capability
+   (Q) Finished
+
+Your selection? Q
+```
+You can choose to enable or disable specific capabilities, but if you're fine with the current settings, just type Q to continue.
+
+How long the key should be valid:
+```bash
+Please specify how long the key should be valid.
+         0 = key does not expire
+      <n>  = key expires in n days
+      <n>w = key expires in n weeks
+      <n>m = key expires in n months
+      <n>y = key expires in n years
+Key is valid for? 
+```
+Enter your desired validity period. Or just 0
+
+Finally, you’ll be prompted to enter a User ID for the key.
+
+```plaintext
+GnuPG needs to construct a user ID to identify your key.
+
+Real name: Test name 
+Email address: 
+olha.bilan@peculiarventures.com
+Comment: 
+You selected this USER-ID:
+    "Test name <olha.bilan@peculiarventures.com>"
+
+Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
+```
+After you enter O you have such result 
+
+```plaintext
+gpg: revocation certificate stored as '/Users/olha/.gnupg/openpgp-revocs.d/20AC74E883F557901AB712610432EF124BECFEF3.rev'
+public and secret key created and signed.
+
+pub   rsa2048 2025-04-17 [SCE]
+      20AC74E883F557901AB712610432EF124BECFEF3
+uid                      test name <test@test.com>
+```
+
+------
+
+### After selecting `14` (Existing key from card), the application will display the available keys on the PKCS#11 device, allowing you to choose one.
 
 ```plaintext
 Card serial number: D27600012401115031311D8D639F1111

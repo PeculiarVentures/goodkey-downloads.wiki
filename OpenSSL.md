@@ -68,7 +68,7 @@ Expected result:
 ```bash
 Keys:
   ID:      669812bb-5b74-432d-95e8-777a90c82943
-  Name:    Gpg key
+  Name:    RSA2048
   Type:    RSA
   Status:  Active
   SPKI:    1854e38481aef3fedd579b43bb0b761c61ff5f1f
@@ -98,7 +98,7 @@ Sign the file:
 
 ```bash
 openssl dgst -sha256 -engine pkcs11 -keyform engine \
-  -sign "pkcs11:token=GoodKey Token;id=79b75bc98ad550b1360aae1470373e122b7d5fbe;type=private;" \
+  -sign "pkcs11:token=GoodKey Token;object=RSA2048;type=private;" \
   -out bootloader.efi.sig bootloader.efi
 ```
 

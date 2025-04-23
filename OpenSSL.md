@@ -67,9 +67,9 @@ gkutils key list
 Expected result:
 ```bash
 Keys:
-  ID:      9be3dfa4-652f-405a-8ddc-436d40e46658
-  Name:    EC P256
-  Type:    EC
+  ID:      669812bb-5b74-432d-95e8-777a90c82943
+  Name:    Gpg key
+  Type:    RSA
   Status:  Active
   SPKI:    1854e38481aef3fedd579b43bb0b761c61ff5f1f
 ```

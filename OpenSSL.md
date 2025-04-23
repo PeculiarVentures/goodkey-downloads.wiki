@@ -106,5 +106,5 @@ openssl dgst -sha256 -engine pkcs11 -keyform engine \
 You can verify that the file was signed (depending on format) with either openssl or using the gkutils verify command if available.
 
 ```bash
-% openssl dgst -sha256 -verify public.pem -signature bootloader.efi.sig bootloader.efi
+openssl dgst -sha256 -verify public.pem -signature bootloader.efi.sig bootloader.efi
 ```

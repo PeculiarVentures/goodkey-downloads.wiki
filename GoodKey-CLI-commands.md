@@ -134,3 +134,21 @@ open /tmp
 ```bash
 cat /tmp/GoodKeyPkcs11.log
 ```
+> [!NOTE]
+> Extract the public key for a key and output it in PEM or DER format, to a file or stdout.
+
+Usage:
+
+```bash
+  gkutils key pub [flags]
+```
+
+```bash
+Flags:
+
+  -d, --debug           Enable debug mode.
+  -f, --format string   Output format: pem or der (default: pem). (default "pem")
+  -h, --help            help for pub
+  -i, --id string       ID of the key to extract public key from (required).
+  -o, --out string      Output file (if not set, output to stdout).
+```

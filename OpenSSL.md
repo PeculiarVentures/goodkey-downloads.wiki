@@ -98,7 +98,7 @@ Sign the file:
 
 ```bash
 openssl dgst -sha256 -engine pkcs11 -keyform engine \
-  -sign "pkcs11:token=GoodKey Token;object=Key RSASSA_PKCS1_4096_SHA512;type=private;" \
+  -sign "pkcs11:token=GoodKey Token;id=79b75bc98ad550b1360aae1470373e122b7d5fbe;type=private;" \
   -out bootloader.efi.sig bootloader.efi
 ```
 

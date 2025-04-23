@@ -96,15 +96,33 @@ export OPENSSL_ENGINES=/opt/homebrew/Cellar/libp11/0.4.13/lib/engines-3
 ```
 Sign the file:
 
+> [!NOTE]
+> In this example, we use the key called Gpg key. For OpenSSL, set object=Gpg key, which is the Name shown in the gkutils key list output.
+
 ```bash
 openssl dgst -sha256 -engine pkcs11 -keyform engine \
   -sign "pkcs11:token=GoodKey Token;object=RSA2048;type=private;" \
   -out bootloader.efi.sig bootloader.efi
 ```
 
-7. **Verify Signature**
+7. **Save the public key to a file**
+```bash
+gkutils key pub --id 669812bb-5b74-432d-95e8-777a90c82943 --out public.pem
+```
+8. **Verify Signature**
+
 You can verify that the file was signed (depending on format) with either openssl or using the gkutils verify command if available.
 
 ```bash
 openssl dgst -sha256 -verify public.pem -signature bootloader.efi.sig bootloader.efi
 ```
+> [!NOTE]
+> For understanding:
+
+public.pem – the public key used to verify the signature. It performs the cryptographic check.
+
+-signature bootloader.efi.sig – the file that contains the digital signature.
+
+bootloader.efi – the original file that was signed.
+
+

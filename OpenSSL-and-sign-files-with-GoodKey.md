@@ -93,7 +93,7 @@ export OPENSSL_ENGINES=/opt/homebrew/Cellar/libp11/0.4.13/lib/engines-3
 Sign the file:
 
 > [!NOTE]
-> In this example, we use the key called Gpg key. For OpenSSL, set object=RSA2048, which is the Name shown in the gkutils key list output.
+> In this example, we use the key called 669812bb-5b74-432d-95e8-777a90c82943. For OpenSSL, set object=RSA2048, which is the Name shown in the gkutils key list output.
 
 ```bash
 openssl dgst -sha256 -engine pkcs11 -keyform engine \

@@ -107,7 +107,7 @@ gkutils key pub --id 669812bb-5b74-432d-95e8-777a90c82943 --out public.pem
 ```
 7. **Verify Signature**
 
-You can verify that the file was signed (depending on format) with either openssl or using the gkutils verify command if available.
+You can verify that the file was signed (depending on format).
 
 ```bash
 openssl dgst -sha256 -verify public.pem -signature bootloader.efi.sig bootloader.efi

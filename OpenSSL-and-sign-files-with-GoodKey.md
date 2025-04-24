@@ -114,11 +114,11 @@ openssl dgst -sha256 -verify public.pem -signature bootloader.efi.sig bootloader
 ```
 > [!NOTE]
 > For understanding:
-
-public.pem – the public key used to verify the signature. It performs the cryptographic check.
-
--signature bootloader.efi.sig – the file that contains the digital signature.
-
-bootloader.efi – the original file that was signed.
+> 
+> `public.pem` – the public key used to verify the signature. It performs the cryptographic check.
+> 
+> `-signature bootloader.efi.sig` – the file that contains the digital signature.
+>
+> `bootloader.efi` – the original file that was signed.
 
 

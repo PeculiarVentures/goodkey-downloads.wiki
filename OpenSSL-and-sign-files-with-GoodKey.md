@@ -15,12 +15,23 @@ If OpenSSL is not installed, use Homebrew:
 brew install openssl
 ```
 2. **Install libp11 via Homebrew**
+
 ```bash
 brew install libp11
 ```
 
+> [!NOTE]
+> Verify the installation path. It might differ based on your system architecture (Apple Silicon vs. Intel).
+> Use the command corresponding to your system.
+
+For Apple Silicon (ARM-based Macs), the path is typically:
 ```bash
 ls /opt/homebrew/Cellar/libp11/*/lib/engines-3/pkcs11.dylib
+```
+
+For Intel-based Macs, the path is often:
+```bash
+ls /usr/local/lib/engines-3/pkcs11.dylib
 ```
 
 You can test if the engine loads correctly:
@@ -82,7 +93,7 @@ export OPENSSL_ENGINES=/opt/homebrew/Cellar/libp11/0.4.13/lib/engines-3
 Sign the file:
 
 > [!NOTE]
-> In this example, we use the key called Gpg key. For OpenSSL, set object=Gpg key, which is the Name shown in the gkutils key list output.
+> In this example, we use the key called Gpg key. For OpenSSL, set object=RSA2048, which is the Name shown in the gkutils key list output.
 
 ```bash
 openssl dgst -sha256 -engine pkcs11 -keyform engine \

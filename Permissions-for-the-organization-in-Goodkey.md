@@ -57,18 +57,18 @@ Key-Specific Permissions
 
 Each cryptographic key in Goodkey has its own permission structure, allowing you to distribute responsibilities and reduce security risks:
 
-## Owner
+- Owner
 
-- Has full control over the key's settings and assigned roles. Ownership can be assigned to an individual user or to the organization. If the key is owned by the organization, the Security Officer or Admin can act with owner privileges.
+Has full control over the key's settings and assigned roles. Ownership can be assigned to an individual user or to the organization. If the key is owned by the organization, the Security Officer or Admin can act with owner privileges.
 
-## Approver
+- Approver
 
-- Authorizes sensitive operations involving the key (e.g., signing critical code or decrypting highly confidential files). This role adds a vital layer of control and accountability in the security workflow.
+Authorizes sensitive operations involving the key (e.g., signing critical code or decrypting highly confidential files). This role adds a vital layer of control and accountability in the security workflow.
 
-## Auditor
+- Auditor
 
-- Can view logs of key operations to ensure compliance and detect suspicious activity quickly.
+Can view logs of key operations to ensure compliance and detect suspicious activity quickly.
 
-## Operator
+- Operator
 
-- Executes cryptographic operations (such as signing or encrypting data) but cannot approve operations or modify key settings. This helps maintain a clear separation of duties.
+Executes cryptographic operations (such as signing or encrypting data) but cannot approve operations or modify key settings. This helps maintain a clear separation of duties.

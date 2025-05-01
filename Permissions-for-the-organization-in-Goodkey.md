@@ -2,17 +2,7 @@ Goodkey defines three main roles within an organization:
 
 ### Admin
 
-Has full control over the organization.
-
-Can:
-
-- Create and delete teams.
-
-- Rename the organization.
-
-- Connect Slack.
-
-Access all other features and permissions (including key creation, tokens, certificate import, audit logs, etc.).
+Has full control over the organization. Except for deleting the organization.
 
 ### Security Officer
 
@@ -34,7 +24,7 @@ Limitations:
 
 Can:
 
-- Create an organization, CSRs, keys, and tokens.
+- Create an organization, CSRs, keys, and tokens.(Create Certificate but with own key) 
 
 - Update tokens.
 

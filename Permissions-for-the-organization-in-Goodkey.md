@@ -1,4 +1,4 @@
-## Goodkey defines three main roles within an organization:
+Goodkey defines three main roles within an organization:
 
 ### Admin
 
@@ -53,8 +53,7 @@ Limitations:
 - Cannot manage teams.
 
 ------
-
-### Key-Specific Permissions
+Key-Specific Permissions
 
 Each cryptographic key in Goodkey has its own permission structure, allowing you to distribute responsibilities and reduce security risks:
 

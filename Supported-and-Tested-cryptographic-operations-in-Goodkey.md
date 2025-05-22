@@ -2,19 +2,19 @@
 
 | Component                     | Operation  | RSA PKCS1 | RSA PSS | RSA OAEP | ECDSA | ECDH |
 |--------------------------------|------------|-----------|---------|---------|-------|------|
-| **Outlook**                    | **Sign**   | ✅        | -       | -       | ✅     | -    |
+| **Outlook** (Win)          | **Sign**   | ✅        | -       | -       | ✅     | -    |
 |                                | **Encrypt**| ✅        | -       | -       | -     | -    |
-| **Acrobat (PKCS11)**           | **Sign**   | ✅        | ❌      | -       | ❌    | -    |
+| **Acrobat (PKCS11)** (Win/Mac) | **Sign**   | ✅        | ❌      | -       | ❌    | -    |
 |                                | **Encrypt**| ✅        | -       | ❌      | -     | -    |
-| **GPG (PKCS11)**               | **Sign**   | ✅        | ❌      | -       | ❓    | -    |
+| **GPG (PKCS11)** (Mac)         | **Sign**   | ✅        | ❌      | -       | ❓    | -    |
 |                                | **Encrypt**| ✅        | -       | ❌      | -     | -    |
-| **CNG (Windows) - Signtool**   | **Sign**   | ✅        | ❌      | -       | ✅    | -    |
+| **CNG - Signtool** (Win)  | **Sign**   | ✅        | ❌      | -       | ✅    | -    |
 |                                | **Encrypt**| ❌        | -       | ✅      | -     | -    |
-| **GoodKey.CLI (Win/Mac) - PKCS11** | **Sign**   | ✅    | ✅      | -       | ✅    | -    |
+| **GoodKey.CLI - PKCS11** (Win/Mac)| **Sign**   | ✅    | ✅      | -       | ✅    | -    |
 |                                    | **Encrypt**| ✅    | -       | ✅      | -     | -    |
-| **GoodKey.CLI (Win) - CNG**     | **Sign**   | ✅        | ✅      | -       | ✅    | -    |
+| **GoodKey.CLI - CNG** (Win)    | **Sign**   | ✅        | ✅      | -       | ✅    | -    |
 |                                | **Encrypt**| ✅        | -       | ✅      | -     | -    |
-| **GoodKey Signtool Github action (Windows)**    | **Sign**   | ✅        | -       | -       | ✅    | -    |
+| **GoodKey GPG,SSH Github action** (Mac)    | **Sign**   | ✅        | -       | -       | ✅    | -    |
 |                                | **Encrypt**| ✅        | -       | -       | -     | -    |
 
  Legend:

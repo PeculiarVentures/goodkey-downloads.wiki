@@ -1,11 +1,11 @@
-# GoodKey Test Utility (`gktest`)
+GoodKey Test Utility (`gktest`)
 
 `gktest` is a utility for simplifying and automating validation of **GoodKey** integrations with various cryptographic providers and platform APIs.  
 It checks your environment, ensures all required components are available, and performs common key management and crypto operations — all via terminal commands.
 
 ---
 
-## Key Features
+### Key Features
 
 - **Environment Checking** — automatic system inspection for required components  
 - **PKCS#11 Integration** — testing and validation of PKCS#11 providers  

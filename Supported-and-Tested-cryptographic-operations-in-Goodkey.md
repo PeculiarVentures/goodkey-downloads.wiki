@@ -13,4 +13,32 @@
 
 * ✅ - Supported and tested                                    
 * 🚫 - Not supported by the application (but may be supported by the server)
-* ❓ - Unknown / requires verification                                 
+* ❓ - Unknown / requires verification                    
+
+| Component                         | RSA PKCS1 | RSA PSS | RSA OAEP | EC\*    | ED25519/448 | X25519 | ML-DSA 65 | SLH-DSA SHA2-128s |
+| --------------------------------- | --------- | ------- | -------- | ------- | ----------- | ------ | --------- | ----------------- |
+| **GoodKey Server**             | **🖊🔒**   | **🖊**   | **🔒**   | **🖊🔑** | **🖊**       | **🔑** | **🖊**     | **🖊**             |
+|                                   |           |         |          |         |             |        |           |                   |
+| **PKCS11**                        |           |         |          |         |             |        |           |                   |
+| &nbsp;&nbsp;GoodKey PKCS11 (Windows,Mac) | 🖊🔒       | 🖊       | 🔒       | 🖊🔑     | 🖊           | 🔑     | 🖊         | 🖊                 |
+| &nbsp;&nbsp;GPG (macOS)              | 🖊         | 🚫      | 🚫       | ❓      | ❓          | ❓     | 🚫        | 🚫                |
+| &nbsp;&nbsp;SSH (macOS)              | 🖊         | 🚫      | 🚫       | 🖊       | 🖊           | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;GitHub (GPG/SSH) (macOS) | 🖊         | 🚫      | 🚫       | 🖊       | 🖊           | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;Acrobat (Windows,Mac)        | 🖊         | 🚫      | 🚫       | 🚫      | 🚫          | 🚫     | 🚫        | 🚫                |
+|                                   |           |         |          |         |             |        |           |                   |
+| **CNG (Windows)**                      |           |         |          |         |             |        |           |                   |
+| &nbsp;&nbsp;GoodKey CNG           | 🖊🔒       | 🖊       | 🔒       | 🖊\*\*   | 🚫          | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;Signtool              | 🖊         | 🚫      | 🔒       | 🖊\*\*   | 🚫          | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;Outlook               | 🖊         | 🚫      | 🚫       | 🖊       | 🚫          | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;Acrobat               | 🖊         | 🚫      | 🚫       | 🖊       | 🚫          | 🚫     | 🚫        | 🚫                |
+
+**Legend:**
+
+- 🖊 — sign
+- 🔒 — encrypt
+- 🔑 — derive
+- 🚫 — Not supported
+- ❓ — Uncertain / Needs verification
+
+\* EC: P256, P384, P521, K256  
+\*\* Only P256, P384, P521

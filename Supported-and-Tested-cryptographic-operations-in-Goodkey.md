@@ -37,7 +37,7 @@
 - 🖊 — sign
 - 🔒 — encrypt
 - 🔑 — derive
-- 🚫 — Not supported
+- 🚫 — Not supported by application / not applicable
 - ❓ — Uncertain / Needs verification
 
 \* EC: P256, P384, P521, K256  

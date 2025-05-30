@@ -8,3 +8,11 @@
 | **GPG (PKCS11, Mac)**               | ✅          | 🚫      | 🚫       | ❓                     | ❓            | ❓           | ❓        | 🚫        | 🚫                |
 | **CNG - Signtool (Windows)**        | ✅          | 🚫      | ✅        | ✅ (P256/384/521)      | 🚫            | 🚫           | 🚫       | 🚫        | 🚫                |
 | **GoodKey GPG, SSH, GitHub Action** (Mac) | ✅          | 🚫      | 🚫       | ✅                     | 🚫            | ✅           | 🚫       | 🚫        | 🚫                |
+
+
+
+                                                         
+
+* ✅ - Supported and tested                                    
+* 🚫 - Not supported by the application (but may be supported by the server)
+* ❓ - Unknown / requires verification                                 

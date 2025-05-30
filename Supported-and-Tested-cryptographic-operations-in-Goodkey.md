@@ -19,15 +19,13 @@
 | --------------------------------- | --------- | ------- | -------- | ------- | ----------- | ------ | --------- | ----------------- |
 | **GoodKey Server**             | **🖊🔒**   | **🖊**   | **🔒**   | **🖊🔑** | **🖊**       | **🔑** | **🖊**     | **🖊**             |
 |                                   |           |         |          |         |             |        |           |                   |
-| **PKCS11**                        |           |         |          |         |             |        |           |                   |
-| &nbsp;&nbsp;GoodKey PKCS11 (Windows,Mac) | 🖊🔒       | 🖊       | 🔒       | 🖊🔑     | 🖊           | 🔑     | 🖊         | 🖊                 |
+| **PKCS11 (Windows,macOS)**                 | 🖊🔒       | 🖊       | 🔒       | 🖊🔑     | 🖊           | 🔑     | 🖊         | 🖊                 |
 | &nbsp;&nbsp;GPG (macOS)              | 🖊         | 🚫      | 🚫       | ❓      | ❓          | ❓     | 🚫        | 🚫                |
 | &nbsp;&nbsp;SSH (macOS)              | 🖊         | 🚫      | 🚫       | 🖊       | 🖊           | 🚫     | 🚫        | 🚫                |
 | &nbsp;&nbsp;GitHub (GPG/SSH) (macOS) | 🖊         | 🚫      | 🚫       | 🖊       | 🖊           | 🚫     | 🚫        | 🚫                |
-| &nbsp;&nbsp;Acrobat (Windows,Mac)        | 🖊         | 🚫      | 🚫       | 🚫      | 🚫          | 🚫     | 🚫        | 🚫                |
+| &nbsp;&nbsp;Acrobat (Windows,macOS)        | 🖊         | 🚫      | 🚫       | 🚫      | 🚫          | 🚫     | 🚫        | 🚫                |
 |                                   |           |         |          |         |             |        |           |                   |
-| **CNG (Windows)**                      |           |         |          |         |             |        |           |                   |
-| &nbsp;&nbsp;GoodKey CNG           | 🖊🔒       | 🖊       | 🔒       | 🖊\*\*   | 🚫          | 🚫     | 🚫        | 🚫                |
+| **CNG (Windows)**                      | 🖊🔒       | 🖊       | 🔒       | 🖊\*\*   | 🚫          | 🚫     | 🚫        | 🚫                |
 | &nbsp;&nbsp;Signtool              | 🖊         | 🚫      | 🔒       | 🖊\*\*   | 🚫          | 🚫     | 🚫        | 🚫                |
 | &nbsp;&nbsp;Outlook               | 🖊         | 🚫      | 🚫       | 🖊       | 🚫          | 🚫     | 🚫        | 🚫                |
 | &nbsp;&nbsp;Acrobat               | 🖊         | 🚫      | 🚫       | 🖊       | 🚫          | 🚫     | 🚫        | 🚫                |

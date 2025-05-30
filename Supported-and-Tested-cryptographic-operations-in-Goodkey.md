@@ -7,7 +7,7 @@
 | **Acrobat (PKCS11, Win/Mac)**       | ✅          | 🚫      | 🚫       | 🚫                          | 🚫           | 🚫       | 🚫        | 🚫                |
 | **GPG (PKCS11, Mac)**               | ✅          | 🚫      | 🚫       | ❓                           | ❓           | ❓       | 🚫        | 🚫                |
 | **CNG - Signtool (Windows)**        | ✅          | 🚫      | ✅        | ✅ sign (P256/384/521, K256 not always) | 🚫           | 🚫       | 🚫        | 🚫                |
-| **GoodKey GPG, SSH, GitHub Action** | ✅          | 🚫      | 🚫       | ✅                           | ✅           | 🚫       | 🚫        | 🚫                |
+| **GoodKey GPG, SSH, GitHub Action (Mac)** | ✅          | 🚫      | 🚫       | ✅                           | ✅           | 🚫       | 🚫        | 🚫                |
 
                                                          
 

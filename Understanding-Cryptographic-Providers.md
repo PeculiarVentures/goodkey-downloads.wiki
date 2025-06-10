@@ -28,8 +28,8 @@ Both KMS and HSM can have two subtypes of implementation: **Software** and **Har
 
  > ### Canary Environment
 
-* **Google KMS (Software):** Here, you're using Google KMS, but with **software keys**. This is a smart move for your canary environment. By using software keys, reducing the operational cost of testing new features or deployments, as software cryptographic operations are typically cheaper than hardware ones. This allow to validate functionality before committing to the higher cost and security of hardware-backed keys in production.
- * **GoodKey KMS (Software):** This mirrors its production counterpart, likely allowing to test configurations and integrations of GoodKey KMS in a pre-production setting.
+* **Google KMS (Software):** Here, you're using Google KMS, but with **software keys**. By using software keys, reducing the operational cost of testing new features or deployments, as software cryptographic operations are typically cheaper than hardware ones. This allow to validate functionality before committing to the higher cost and security of hardware-backed keys in production.
+ * **GoodKey KMS (Software):** This mirrors its production counterpart, allowing to test configurations and integrations of GoodKey KMS in a pre-production setting.
 
  > ### Development (Dev) Environment
 

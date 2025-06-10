@@ -31,11 +31,5 @@ Both KMS and HSM can have two subtypes of implementation: **Software** and **Har
 * **Google KMS (Software):** Here, you're using Google KMS, but with **software keys**. By using software keys, reducing the operational cost of testing new features or deployments, as software cryptographic operations are typically cheaper than hardware ones. This allow to validate functionality before committing to the higher cost and security of hardware-backed keys in production.
  * **GoodKey KMS (Software):** This mirrors its production counterpart, allowing to test configurations and integrations of GoodKey KMS in a pre-production setting.
 
- > ### Development (Dev) Environment
 
-* **GoodKey KMS (Software) - all algorithms:** This is a flexible and cost-effective choice for development. Being able to access all algorithms in a software-based KMS allows developers to experiment and build without encountering limitations or incurring high costs associated with hardware.
-* **GoodKey KMS (Software) - limited based on Google KMS principles:** This is an interesting constraint. Limiting GoodKey KMS in dev to mirror Google KMS's behavior suggests you're trying to replicate production-like constraints early in the development cycle. This is a good practice to prevent "surprises" when moving code to environments with stricter KMS policies.
-* **SoftHSM HSM (Software) - It was needed for testing algorithms that Google KMS didn't support."** **SoftHSM** is a **software emulation of a Hardware Security Module**. It's useful for:
- * **Testing PKCS#11 integrations:** If application needs to interact with an HSM via the PKCS#11 interface, SoftHSM provides a way to develop and test that integration without needing a physical HSM.
-* **Unsupported algorithms:** if Google KMS (or other production KMS providers) doesn't support specific cryptographic algorithms  application needs, SoftHSM can serve as a testing bed for those algorithms in a simulated HSM environment.
 

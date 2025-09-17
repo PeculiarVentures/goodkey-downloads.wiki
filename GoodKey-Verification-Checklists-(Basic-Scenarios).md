@@ -1,5 +1,7 @@
+1. Installation
 - [ ] Check that the latest GoodKey build can be downloaded and installed without errors.
 - [ ] Check that the application launches correctly after installation.
+2. Authentication (Login & Signup)
 - [ ] Check that login with a valid email is successful.
 - [ ] Check that login with an existing passkey is successful.
 - [ ] Check that a new passkey can be created successfully.
@@ -8,8 +10,11 @@
 - [ ] Check that a new passkey can be created after deletion.
 - [ ] Check that login with the newly created passkey works.
 - [ ] Check that authorisation via GoodKey CLI commands is successful.
+- [ ] Check that signup with a new email works successfully.
+3. Create Organisation
 - [ ] Check that login with organisation creation works when the user does not have an existing organisation.
 - [ ] Check that creating a new organisation is rejected if the user already has one.
+4. Keys Management
 - [ ] Check that a new key can be created with different Key Label, Crypto periods,Providers and Types, Lengths/Curves, with different Modes (Mode, Signing, Encryption, Key Exchange),with different Algorithms and Hash functions.
 - [ ] Check that a key can be imported via Drag & Drop of the key file.
 - [ ] Check that a key can be imported via file upload.
@@ -17,6 +22,7 @@
 - [ ] Check that search on the Keys page works correctly with full and partial matches.
 - [ ] Check that Key quotas are calculated correctly when creating a key.
 - [ ] Check that Key quotas are linked to the Provider on which the key was created.
+5. Key Details & Tabs
 - [ ] Check that clicking the menu button (three dots) for a key opens the context menu.
 - [ ] Check that all options in the context menu work correctly and navigate the user to the corresponding section.
 - [ ] Check that clicking on a key opens the Key Details page.
@@ -29,6 +35,7 @@
 - [ ] Check that sorting in the Operations tab works by Type, Creation Date, End Date, and Status.
 - [ ] Check that the Audit Log tab displays all logs and allows sorting by Actions, Actors, and Date.
 - [ ] Check that the Audit Log can be exported as JSON or CSV.
+6. Key Activation & Deactivation
 - [ ] Check that clicking the Deactivate button opens a confirmation pop-up.
 - [ ] Check that clicking Deactivate in the pop-up successfully deactivates the key.
 - [ ] Check that the Details tab shows the key status as Inactive after deactivation.

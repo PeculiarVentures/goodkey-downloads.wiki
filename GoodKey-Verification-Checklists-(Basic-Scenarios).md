@@ -46,6 +46,34 @@
 - [ ] Check that the verification code cannot be resent until 5 minutes after the last request.
 - [ ] Check that the key status changes to Active after successful verification.
 - [ ] Check that selecting Create CSR from the dropdown menu redirects the user to the CSR creation page.
+7. Certificate Management
+- [ ] Check that the Certificates page displays all created certificates.
+- [ ] Check that sorting works correctly by Label, Type, ID, Issuer, Expires, and Key.
+- [ ] Check that sorting works correctly in both ascending and descending order for all columns.
+- [ ] Check that search on the Certificates page works correctly with full and partial matches.
+- [ ] Check that the Refresh button reloads the list of certificates and updates their status.
+8. Certificate menu
+- [ ] Check that clicking the menu button (three dots) opens the context menu.
+- [ ] Check that selecting Details opens the certificate details view.
+- [ ] Check that selecting Edit Label allows changing the certificate label.
+- [ ] Check that selecting Download downloads the certificate file in the correct format.
+- [ ] Check that selecting Delete successfully deletes the certificate and removes it from the list.
+9. Create CSR
+- [ ] Check that clicking the Add new button opens the menu with Create CSR and Install certificate options.
+- [ ] Check that selecting Create CSR redirects the user to the CSR creation page.
+- [ ] Check that selecting Install certificate redirects the user to the certificate Import page.
+- [ ] Check that the Choose type for CSR from dropdown 
+- [ ] Check that the Properties section allows selecting the key to be used for CSR creation.
+- [ ] Check that after selecting a key, the Signing certificate field becomes available.
+- [ ] Check that after selecting a signing certificate, the Signature algorithm field becomes available.
+- [ ] Check that selecting a signature algorithm automatically populates the Hash algorithm field.
+- [ ] Check that clicking the Create button successfully generates the CSR.
+- [ ] Check that clicking the Reset button clears all fields.
+- [ ] Check that the system prevents CSR creation if required fields are not filled.
+- [ ] Check that validation errors are displayed for empty or invalid field values.
+
+
+
 
 
 

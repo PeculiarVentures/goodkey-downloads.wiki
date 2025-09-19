@@ -116,6 +116,7 @@
 - [ ] Check that clicking Cancel closes the invitation window without sending.
 - [ ] Check that after sending, the invited user appears in the member list with email, role, and Remove option.
 - [ ] Check that clicking Remove deletes the member from the organization.
+
 13.3 Teams Tab
 - [ ] Check that the Teams tab displays a search field for teams.
 - [ ] Check that the Create Team button opens the team creation window.
@@ -152,6 +153,7 @@
 - [ ] Check operation status changes to Completed after quorum is reached.
 - [ ] Check Slack formatting (icons, colors, buttons) is correct.
 - [ ] Check users without permissions don’t receive approval requests.
+
 13.5 Access Token Tab
 
 

@@ -152,6 +152,9 @@
 - [ ] Check operation status changes to Completed after quorum is reached.
 - [ ] Check Slack formatting (icons, colors, buttons) is correct.
 - [ ] Check users without permissions don’t receive approval requests.
+13.5 Access Token Tab
+
+
 
 
 

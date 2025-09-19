@@ -13,7 +13,7 @@
 - [ ] Check that signup with a new email works successfully.
 3. Create Organisation
 - [ ] Check that login with organisation creation works when the user does not have an existing organisation.
-- [ ] Check that creating a new organisation is rejected if the user already has one.
+- [ ] Check that creating a new organisation if the user already has one.
 4. Keys Management
 - [ ] Check that a new key can be created with different Key Label, Crypto periods,Providers and Types, Lengths/Curves, with different Modes (Mode, Signing, Encryption, Key Exchange),with different Algorithms and Hash functions.
 - [ ] Check that a key can be imported via Drag & Drop of the key file.
@@ -29,7 +29,7 @@
 - [ ] Check that the Details, Permissions, Operations, and Audit Log tabs are displayed correctly.
 - [ ] Check that the deactivate button and its dropdown menu options (Downloads, Create CSR, Get Key Attestation, Delete Key) are visible and functional.
 - [ ] Check that the Details tab displays the certificate linked to the key, creation date, and allows setting the quorum for signing operations.
-- [ ] Check that the Permissions tab displays the Key Owner and Key Users, and allows adding a user to the key.
+- [ ] Check that the Permissions tab displays the Key Owner and Key Users, and allows adding a user to the key. - ?
 - [ ] Check that users can be removed or have their roles changed to Approver, Auditor, or Operator.
 - [ ] Check that the Operations tab displays all operations performed with the key.
 - [ ] Check that sorting in the Operations tab works by Type, Creation Date, End Date, and Status.

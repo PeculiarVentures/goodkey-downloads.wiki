@@ -48,8 +48,7 @@
 - [ ] Check that selecting Create CSR from the dropdown menu redirects the user to the CSR creation page.
 7. Certificate Management
 - [ ] Check that the Certificates page displays all created certificates.
-- [ ] Check that sorting works correctly by Label, Type, ID, Issuer, Expires, and Key.
-- [ ] Check that sorting works correctly in both ascending and descending order for all columns.
+- [ ] Check that sorting works correctly by Label, Type, ID, Issuer, Expires, and Key in both ascending and descending order for all columns.
 - [ ] Check that search on the Certificates page works correctly with full and partial matches.
 - [ ] Check that the Refresh button reloads the list of certificates and updates their status.
 8. Certificate menu
@@ -71,8 +70,88 @@
 - [ ] Check that clicking the Reset button clears all fields.
 - [ ] Check that the system prevents CSR creation if required fields are not filled.
 - [ ] Check that validation errors are displayed for empty or invalid field values.
+10.Install Certificate
+- [ ] Check that selecting Install Certificate redirects the user to the certificate Import certificate page.
+- [ ] Check that the Install Certificate page displays two options: Upload and Paste Base64.
+11. Upload Option
+- [ ] Check that the Upload option allows Drag & Drop of certificate files.
+- [ ] Check that the Upload option allows selecting a file via file picker (Click to Upload).
+- [ ] Check that supported certificate formats are accepted (PKCS#12,PKCS#7,PEM,DER).
+- [ ] Check that an invalid or corrupted file displays an appropriate error message.
+- [ ] Check that after successful certificate upload, the certificate name is displayed correctly.
+- [ ] Check that the user can edit the certificate label clicking on button (Edit Label).
+- [ ] Check that the user can delete the uploaded certificate and it is removed from the list.
+- [ ] Check that after clicking the Import button, the certificates are displayed on the certificates page.
+- [ ] Check that after clicking the Delete All button, the list of downloaded certificates is cleared.
+12.Paste Base64 Option
+- [ ] Check that the Paste Base64 option accepts valid PEM format.
+- [ ] Check that clicking Add after pasting a valid PEM format successfully installs it.
+- [ ] Check that pasting invalid or malformed PEM format shows an error message.
+- [ ] Check that the installed certificate is displayed in the Certificates list with the correct metadata.
+- [ ] Check that duplicate certificate uploads are handled correctly (error).
+- [ ] Check that the system prevents adding empty Base64 input.
+- [ ] Check that large certificate files are processed without errors.
+- [ ] Check that after installing a certificate, the Refresh button updates the list instantly.
+- [ ] Check that user can delete the newly installed certificate from the context menu.
+- [ ] Check that you can add multiple certificates in PEM format.
+- [ ] Check that after clicking the Delete All button, the list of downloaded certificates is cleared.
+- [ ] Check that after clicking the Import button, the certificates are displayed on the certificates page.
 
+13. Organisation
 
+13.1 General Tab
+- [ ] Check that clicking on the Organization Name allows editing.
+- [ ] Check that after editing, the Save Changes and Reset buttons appear.
+- [ ] Check that clicking Save Changes successfully updates the Organization Name.
+- [ ] Check that clicking Reset discards changes and restores the previous value.
+- [ ] Check that clicking Delete Organization deletes the organization and removes user access.
+
+13.2 Members Tab
+- [ ] Check that the Organization Owner is displayed correctly.
+- [ ] Check that the search field allows searching for members by email or name.
+- [ ] Check that the Invite Member button opens the invitation window.
+- [ ] Check that the email input validates correct and incorrect email formats with notifications.
+- [ ] Check that the role dropdown includes Admin, Security Officer, and Member.
+- [ ] Check that clicking Invite sends an invitation to the entered email.
+- [ ] Check that clicking Cancel closes the invitation window without sending.
+- [ ] Check that after sending, the invited user appears in the member list with email, role, and Remove option.
+- [ ] Check that clicking Remove deletes the member from the organization.
+13.3 Teams Tab
+- [ ] Check that the Teams tab displays a search field for teams.
+- [ ] Check that the Create Team button opens the team creation window.
+- [ ] Check that the Team Name field accepts valid input.
+- [ ] Check that the Add Users dropdown lists only members who accepted the organization invite.
+- [ ] Check that multiple users can be selected and added to the team.
+- [ ] Check that clicking Create successfully creates the team and displays it on the Teams tab.
+- [ ] Check that clicking Cancel closes the window without creating a team.
+- [ ] Check that the Delete Team button successfully deletes the selected team.
+
+13.4 Integration Tab (Slack)
+- [ ] Check that the Integration tab displays Slack integration status.
+- [ ] Check that clicking Activate redirects the user to the Slack authorization page.
+- [ ] Check that the user can select a Slack workspace and approve integration.
+- [ ] Check that after approval, a Success message is displayed with “Your Slack Integration Has Been Installed” and a Homepage button.
+- [ ] Check that clicking Homepage redirects back to the Integration tab.
+- [ ] Check that after integration, a “Connection to Workspace to Get Started” message and Connect button are shown.
+- [ ] Check that clicking Connect redirects the user to Slack authorization again.
+- [ ] Check that after successful connection, a confirmation message appears: “Your Slack Connection Has Been Installed”.
+- [ ] Check that a Slack notification is received: You Have Successfully Installed a GoodKey Slack Application.
+- [ ] Check that the application can send operation notifications.
+- [ ] Check notification is sent when a token is about to expire (7 and 1 day).
+- [ ] Check notification is sent when a token is expired.
+- [ ] Check “Manage access tokens” action is available.
+- [ ] Check notification is sent when a key is about to expire (7 and 1 day).
+- [ ] Check notification is sent when a key is expired.
+- [ ] Check “Manage keys” action is available.
+- [ ] Check notification is sent when an operation is pending approval.
+- [ ] Check quorum size and approved/rejected counters are displayed.
+- [ ] Check notification is sent when an operation is completed.
+- [ ] Check notification is sent when approval is required.
+- [ ] Check Approve/Reject buttons are available and functional.
+- [ ] Check counters update correctly after user actions.
+- [ ] Check operation status changes to Completed after quorum is reached.
+- [ ] Check Slack formatting (icons, colors, buttons) is correct.
+- [ ] Check users without permissions don’t receive approval requests.
 
 
 

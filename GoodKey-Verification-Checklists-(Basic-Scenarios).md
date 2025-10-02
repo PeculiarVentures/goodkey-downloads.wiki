@@ -155,8 +155,56 @@
 - [ ] Check users without permissions don’t receive approval requests.
 
 13.5 Access Token Tab
-
-
+- [ ] Check that search works correctly.
+- [ ] Check Delete All button removes all tokens on the page.
+- [ ] Check Create Token button opens the token creation page.
+- [ ] Check columns Name, Preview, Created Date, Status, Expires are displayed and sorting works for each column.
+Token menu
+- [ ] Check three-dot menu is available for each token.
+- [ ] Check Details opens Access Token Details page.
+- [ ] Check Scopes displays assigned permissions.
+- [ ] Check Permissions shows Allowed Keys, Allowed Certificate, Restricted IP Address.
+- [ ] Check Audit Log displays Action, Date and option to download JSON file.
+- [ ] Check Regenerate opens regeneration form.
+- [ ] Check Delete opens confirmation pop-up and user can delete token
+Permissions tab
+- [ ] Check that keys linked to the token are displayed correctly.
+- [ ] Check that clicking the close icon near a key removes it from the token.
+- [ ] Check that clicking on the dropdown allows browsing and adding available keys.
+- [ ] Check that certificates automatically linked to the selected key are displayed.
+- [ ] Check that clicking Remove Automatically Added Resources removes certificates linked to keys, but keeps manually added resources.
+- [ ] Check that after any change, Save and Reset buttons appear.
+- [ ] Check that clicking Save applies and stores changes.
+- [ ] Check that clicking Reset discards changes and restores the previous state.
+Scopes tab
+- [ ] Check that selecting new scopes (e.g., adding User Permissions Key) updates token configuration.
+- [ ] Check that clicking Save persists the selected scopes.
+- [ ] Check that clicking Reset discards changes and restores previous scopes.
+- [ ] Check that changes in Permissions and Scopes are logged in the Audit Log (with Action, Date, Actor).
+Create Token
+- [ ] Check validation prevents creating token with duplicate name.
+- [ ] Check Expiration allows setting valid days.
+- [ ] Check Allowed Case allows adding keys.
+- [ ] Check Allowed Certificate allows adding certificates.
+- [ ] Check Restricted IP Address is displayed by default.
+- [ ] Check Scopes section (Organization, Key, User checkboxes).
+- [ ] Check Cancel button cancels creation.
+- [ ] Check Create Token button creates a token and message Access Token Has Been Created is shown.
+- [ ] Check unique token value is displayed.
+- [ ] Check Copy button copies token.
+- [ ] Check Back button navigates back to Access Token tab.
+Regenerate Token
+- [ ] Check token name and expiration fields are displayed.
+- [ ] Check ability to set expiration by days or specific date.
+- [ ] Check Regenerate Token creates new token and message Access Token has been regenerated is shown.
+- [ ] Check Copy button copies regenerated token.
+- [ ] Check Back button navigates back to Access Token tab.
+Delete Token
+- [ ] Check delete confirmation pop-up appears.
+- [ ] Check warning message “Any resource using this token will no longer be able to access GoodKey API” is displayed.
+- [ ] Check Cancel button closes pop-up.
+- [ ] Check Delete Token removes token.
+- [ ] Check deleted token is no longer displayed in the list.
 
 
 

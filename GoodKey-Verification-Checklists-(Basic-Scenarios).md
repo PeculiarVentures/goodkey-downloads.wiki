@@ -210,5 +210,56 @@ Delete Token
 - [ ] Check that logging in with a valid token in CLI or desktop client is successful. Expected result: login succeeds, allowed operations can be performed.
 - [ ] Check that using a token for an action outside allowed scopes is blocked. Expected result: operation fails, and a message is displayed
 
+### Role Permissions Checklist
+Admin
+- [ ] Check that Admin can create and delete teams.
+Expected result: Teams are successfully created or deleted.
+- [ ] Check that Admin can rename the organization.
+Expected result: Organization name updates successfully.
+- [ ] Check that Admin has access to Slack integration.
+Expected result: Slack connection and notifications are available.
+- [ ] Check that Admin can create, edit, and delete keys.
+Expected result: All key operations complete successfully.
+- [ ] Check that Admin can create, regenerate, and delete access tokens.
+Expected result: Token operations are available and work correctly.
+- [ ] Check that Admin can create and import certificates.
+Expected result: Certificate creation/import completes successfully.
+- [ ] Check that Admin can view organization audit log.
+Expected result: Audit log tab and all related entries are visible.
+- [ ] Check that Admin can manage permissions and roles of other members.
+Expected result: Role changes are applied correctly.
 
+Security Officer
+- [ ] Check that Security Officer can create an organization.
+Expected result: Organization is created successfully.
+- [ ] Check that Security Officer can create CSR.
+Expected result: CSR is created successfully and displayed in the list.
+- [ ] Check that Security Officer can create and regenerate tokens.
+Expected result: Token creation and regeneration work correctly.
+- [ ] Check that Security Officer can create keys.
+Expected result: Keys are successfully created and available for use.
+- [ ] Check that Security Officer can create and import certificates.
+Expected result: Certificate creation/import completes successfully.
+- [ ] Check that Security Officer cannot manage teams.
+Expected result: Team management options (create, delete, rename) are not visible or disabled.
+- [ ] Check that Security Officer can see the Audit Log tab but cannot view its content.
+Expected result: The “Audit Log” tab is visible but empty or restricted.
+
+Member
+- [ ] Check that Member can create an organization.
+Expected result: Organization creation succeeds.
+- [ ] Check that Member can create CSR, keys, and tokens (including regeneration).
+Expected result: All allowed operations work successfully.
+- [ ] Check that Member can view all information related to a key (including logs).
+Expected result: Key details, activity logs, and metadata are visible.
+- [ ] Check that Member cannot open tokens.
+Expected result: Access to token details is restricted or shows an error message.
+- [ ] Check that Member cannot create or import certificates.
+Expected result: Buttons or actions for certificate creation/import are not available.
+- [ ] Check that Member cannot connect Slack.
+Expected result: Slack integration tab is hidden or shows “Access denied.”
+- [ ] Check that Member does not have the Audit Log tab.
+Expected result: Audit Log tab is not visible in the UI.
+- [ ] Check that Member cannot manage teams.
+Expected result: Team management buttons (create, edit, delete) are not available.
 

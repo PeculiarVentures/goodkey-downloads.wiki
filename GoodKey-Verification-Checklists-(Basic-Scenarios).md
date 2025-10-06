@@ -265,3 +265,32 @@ Expected result: Audit Log tab is not visible in the UI.
 - [ ] Check that Member cannot manage teams.
 Expected result: Team management buttons (create, edit, delete) are not available.
 
+### Key-Specific Roles Checklist
+
+Owner
+- [ ] Check that the Owner can modify key settings (name, expiration, permissions).
+Expected result: Key settings update successfully.
+- [ ] Check that the Owner can assign Approver, Auditor, or Operator roles.
+Expected result: Role assignments are saved and displayed correctly.
+- [ ] Check that if the key is owned by the organization, both Admin and Security Officer can act as Owners.
+Expected result: Both can modify key permissions and settings.
+
+Approver
+- [ ] Check that the Approver can approve or reject cryptographic operations.
+Expected result: Approvals update operation status correctly (e.g., “Approved,” “Rejected”).
+- [ ] Check that the Approver cannot modify key settings.
+Expected result: “Edit Key” options are unavailable.
+
+Auditor
+- [ ] Check that the Auditor can view operation logs for the key.
+Expected result: Audit entries are visible but not editable.
+- [ ] Check that the Auditor cannot perform or approve any cryptographic operations.
+Expected result: “Sign,” “Encrypt,” or “Approve” buttons are disabled.
+
+Operator
+- [ ] Check that the Operator can perform cryptographic operations (signing, encrypting).
+Expected result: Operation completes successfully.
+- [ ] Check that the Operator cannot approve operations.
+Expected result: Approval buttons are hidden.
+- [ ] Check that the Operator cannot modify key settings or permissions.
+Expected result: Key configuration fields are read-only.

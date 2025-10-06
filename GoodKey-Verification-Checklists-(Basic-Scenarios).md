@@ -296,7 +296,10 @@ Expected result: Approval buttons are hidden.
 Expected result: Key configuration fields are read-only.
 
 ### Testing resources: 
+
 https://peculiarventures.github.io/goodkey-demo-ca/ - to create a certificate
+
 https://peculiarventures.github.io/goodkey-demo-ui-web/login - to create operation
+
 https://key-generate.vercel.app/ - to create key
 

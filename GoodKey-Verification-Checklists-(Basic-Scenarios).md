@@ -205,8 +205,10 @@ Delete Token
 - [ ] Check Cancel button closes pop-up.
 - [ ] Check Delete Token removes token.
 - [ ] Check deleted token is no longer displayed in the list.
-
-
+- [ ] Check that using a token created by another user fails.
+- [ ] Check that creating a token with limited keys/certificates allows access only to those resources. Expected result: only selected keys/certificates are accessible.
+- [ ] Check that logging in with a valid token in CLI or desktop client is successful. Expected result: login succeeds, allowed operations can be performed.
+- [ ] Check that using a token for an action outside allowed scopes is blocked. Expected result: operation fails, and a message is displayed
 
 
 

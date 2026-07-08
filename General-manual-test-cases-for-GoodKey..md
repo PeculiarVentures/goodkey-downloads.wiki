@@ -4,7 +4,7 @@
 | **Test Case ID** | RW-01 |
 | **Test Case Summary** | Windows code signing via SignTool with GoodKey cloud key |
 | **Priority** | High |
-| **Related Requirement** | https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-desktop-guide-(Windows)#signing-files-with-signtool |
+| **Related Requirement** |[Desktop guide](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-desktop-guide-(Windows)#signing-files-with-signtool) |
 | **Prerequisites** | • GoodKey Desktop Client for Windows installed from [GitHub Releases](https://github.com/PeculiarVentures/goodkey-downloads/releases).<br>• User is authenticated as an Owner or Admin in an organization (`gkutils auth register`, `gkutils auth status`).<br>• User has an Active Code Signing key, CSR, and a linked Code Signing certificate.<br>• The key and certificate are visible in the CLI (`gkutils key list`, `gkutils cert list`).<br>• PowerShell is available.<br>• Windows SDK (SignTool) is installed. |
 | **Test Data** | **Certificate SHA-1 thumbprint:** SHA-1 thumbprint of the existing Code Signing certificate.<br>**Test file:** `data.ps1` (non-empty).<br><br>**`data.ps1` content:**<br>`# Sample PowerShell script`<br>`Write-Output "This is a sample script for signing."` |
 | **Test Environment** | **OS:** Windows 11<br>**Browser:** Chrome<br>**Portal:** Staging/Production (e.g. `https://app.goodkey.pv-test.win`)

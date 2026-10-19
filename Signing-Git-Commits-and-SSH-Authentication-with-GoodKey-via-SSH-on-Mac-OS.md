@@ -173,6 +173,7 @@ git config --global commit.gpgSign true
 5. **Create and sign a commit:**
 
 ```bash
+git add README.md
 git commit -m "Test commit with GoodKey SSH signature"
 git push
 ```

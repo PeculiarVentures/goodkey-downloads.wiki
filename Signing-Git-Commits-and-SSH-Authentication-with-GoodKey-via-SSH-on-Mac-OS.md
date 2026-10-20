@@ -64,18 +64,31 @@ Export **by key ID** so the file contains exactly one key (not every key GoodKey
 ### 5. Load GoodKey into the SSH agent
 
 ```bash
+echo "$SSH_AUTH_SOCK"   # which agent this shell uses
 ssh-add -s /usr/local/lib/gkp11.so
 ```
 
 If asked for a PIN/password, press **Enter**. Expected: `Card added: /usr/local/lib/gkp11.so`.
 
-Optional check:
+Confirm the key can sign (listing alone is not enough):
 
 ```bash
+ssh-add -l
 ssh-add -T "$HOME/.ssh/goodkey.pub"
 ```
 
-> After reboot (or if signing fails in a new terminal), run `ssh-add -s` again in that shell. Do not add it to `~/.zshrc`.
+**Does this stay loaded?**  
+`ssh-add -s` adds GoodKey to the SSH **agent** behind `$SSH_AUTH_SOCK`, not to “the Mac” forever.
+
+| Situation | What usually happens |
+|-----------|----------------------|
+| Another terminal with the **same** `SSH_AUTH_SOCK` | Keys often still listed (`ssh-add -l`) |
+| Another terminal / IDE with a **different** socket | Keys missing — run `ssh-add -s` again there |
+| Reboot, logout, or agent restart | Keys gone — run `ssh-add -s` again before signing |
+
+Do **not** put `ssh-add -s` in `~/.zshrc`, and do not start a new `ssh-agent` in every window. Prefer the agent your session already has.
+
+> A `PKCS11Provider` line in `~/.ssh/config` can help **SSH login** to GitHub. It does **not** by itself set up Git commit signing — you still need this step plus `user.signingkey` in step 6.
 
 ### 6. Configure Git and make a verified commit
 
@@ -127,9 +140,9 @@ Expected: `Hi <username>! You've successfully authenticated…`
 | Unsure which key ID | `gkutils key list`, then `gkutils key info --id …` |
 | Several keys / wrong signing key | Re-do step 3 with the correct `KEY_ID`; `goodkey.pub` must be one line |
 | `agent refused operation` | Confirm `/usr/local/lib/gkp11.so` exists; retry `ssh-add -s`. If `SSH_AUTH_SOCK` is empty: `eval "$(ssh-agent -s)"` then retry |
-| Key works in Terminal, not in IDE | Different `SSH_AUTH_SOCK` — load with `ssh-add -s` for that app’s agent |
+| Key works in Terminal, not in IDE | Compare `echo "$SSH_AUTH_SOCK"`; re-run step 5 for that app’s agent |
 | Commit not Verified | Step 4 must be **Signing Key**; step 5 loaded; `user.signingkey` points at `goodkey.pub` |
-| Reload after reboot | `ssh-add -e /usr/local/lib/gkp11.so` then `ssh-add -s /usr/local/lib/gkp11.so` |
+| Signing worked yesterday, fails today | Agent lost the card (reboot / new socket). Reload: `ssh-add -e /usr/local/lib/gkp11.so` then `ssh-add -s /usr/local/lib/gkp11.so`, then `ssh-add -T ~/.ssh/goodkey.pub` |
 
 ### Fallback without `gkutils key pub --format ssh`
 

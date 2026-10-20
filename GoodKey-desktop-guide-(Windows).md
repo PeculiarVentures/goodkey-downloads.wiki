@@ -45,7 +45,7 @@ C628BEF7CAA5220C8F5D7D632B62ACA303EDFFF1  C=US, O=GoodKey, CN=Code Signing RSA 2
  **If You Don't Have an Account:**
 
 1. **Go to the Login Page**  
-   Visit the page: [https://goodkey.pp.ua/](https://login.goodkey.pp.ua/) and login using your email or Google account.
+   Visit the page: [https://app.goodkey.co/](https://app.goodkey.co/) and login using your email or Google account.
 
 2. **Create an Organization**  
    After logging in, create an organization within the platform.

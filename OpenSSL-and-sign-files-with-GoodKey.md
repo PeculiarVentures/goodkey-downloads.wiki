@@ -68,7 +68,7 @@ Authenticated as:
   First Name: Olha 
   Last Name: Tests
   Email: olha.bilan@peculiarventures.com
-  Origin: https://api.goodkey.pp.ua
+  Origin: https://api.goodkey.co
   Organization: Git 
 ```
 Check list available keys

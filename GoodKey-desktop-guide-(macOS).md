@@ -18,7 +18,7 @@ When installing or updating the GoodKey application, it is recommended to close 
  **If You Don't Have an Account:**
 
 1. **Go to the Login Page**  
-   Visit the page: [https://goodkey.pp.ua/](https://app.goodkey.pp.ua/) and login using your email or Google account.
+   Visit the page: [https://app.goodkey.co/](https://app.goodkey.co/) and login using your email or Google account.
 
 2. **Create an Organization**  
    After logging in, create an organization within the platform.

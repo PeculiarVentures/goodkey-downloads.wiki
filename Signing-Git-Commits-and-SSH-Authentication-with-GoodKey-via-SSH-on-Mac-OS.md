@@ -7,7 +7,7 @@ Two separate GitHub registrations (you can use the same GoodKey key for both):
 | Sign commits | **Signing Key** | Commit is **Verified** |
 | `git` over SSH | **Authentication Key** | `ssh -T git@github.com` succeeds |
 
-**Use this key in GoodKey:** `RSASSA_PKCS1_4096_SHA512` (RSA PKCS#1, 4096, SHA-512). Do **not** use RSA-PSS. You need a signing **key** and its OpenSSH public key (`ssh-rsa …`) — an SSH **certificate** is not required for these flows.
+**Recommended key in GoodKey:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512). You need a signing **key** and its OpenSSH public key (`ssh-rsa …`) — an SSH **certificate** is not required for these flows.
 
 **Prerequisites:** [GoodKey client](https://github.com/PeculiarVentures/goodkey-downloads/releases), [Portal](https://app.goodkey.co/), PKCS#11 module at `/usr/local/lib/gkp11.so` (adjust the path if yours differs).
 

@@ -3,16 +3,8 @@
 
 1. **Start registration in the terminal:**
 
-- For the main server:
-
 ```bash
 gkutils auth register
-```
-
-- For the Canary server:
-
-```bash
-gkutils auth register -e canary
 ```
 
 2. **Authorize through the browser:**
@@ -84,7 +76,7 @@ Card added: /usr/local/lib/gkp11.so
 eval $(ssh-agent)
 ```
 > [!NOTE]
-> SSH agent uses SHA512 by default for RSA keys. If you use the Canary server use RSASSA_PKCS1_4096_SHA512 mechanism.
+> SSH agent uses SHA512 by default for RSA keys. Use an RSA key with the RSASSA_PKCS1_4096_SHA512 mechanism.
 
 Configuring SSH to work with GitHub
 

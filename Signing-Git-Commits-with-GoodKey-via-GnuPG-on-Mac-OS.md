@@ -67,11 +67,6 @@ Please try command "openpgp" if the listing does not look correct
   ```bash
   gkutils auth register
   ```
-or 
-
- ```bash
-gkutils auth register -e canary 
-  ```
 
 2. **Authenticate via Browser:**
 

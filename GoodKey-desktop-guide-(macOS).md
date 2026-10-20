@@ -67,13 +67,11 @@ rpc error: code = Unknown desc = Client for GoodKey Server is not initialized. R
 **Option 1: Register the Client with a Token**
 
 ```bash
-gkutils auth register -t <YourAccessToken> -e canary
+gkutils auth register -t <YourAccessToken>
 ```
 > Replace <YourAccessToken> with your actual token.
 
 **Option 2: Register the Client via Browser**
-
-**You can also use registering the Client via browser, but before that you need to go through [GoodKey configuring server environment ](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment)**
 
 1. **Initiate the Registration Process:**
 

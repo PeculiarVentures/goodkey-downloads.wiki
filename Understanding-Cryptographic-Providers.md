@@ -26,10 +26,3 @@ Both KMS and HSM can have two subtypes of implementation: **Software** and **Har
  * **Google KMS (Hardware):** This is most secure and likely most expensive option. Using **hardware-backed keys** in Google KMS for production is a strong security practice. It means most critical cryptographic operations are performed within a dedicated, tamper-resistant hardware module in Google's cloud. This is ideal for sensitive data where the highest level of assurance is required.
 * **GoodKey KMS (Software):** This is another KMS, but it relies on **software-based cryptography**. While it might be more cost-effective or offer specific features, it's inherently less secure than hardware-backed solutions like Google KMS (Hardware). Its presence in production suggests it might be used for less sensitive data or for operations where the overhead of hardware security isn't justified.
 
- > ### Canary Environment
-
-* **Google KMS (Software):** Here, you're using Google KMS, but with **software keys**. By using software keys, reducing the operational cost of testing new features or deployments, as software cryptographic operations are typically cheaper than hardware ones. This allow to validate functionality before committing to the higher cost and security of hardware-backed keys in production.
- * **GoodKey KMS (Software):** This mirrors its production counterpart, allowing to test configurations and integrations of GoodKey KMS in a pre-production setting.
-
-
-

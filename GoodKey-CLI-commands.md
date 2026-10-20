@@ -31,13 +31,7 @@ gkutils auth refresh
 gkutils auth register
 ```
 ```bash
-gkutils auth register -e sandbox
-```
-```bash
-gkutils auth register -e canary
-```
-```bash
-gkutils auth register -t <token> -e sandbox
+gkutils auth register -t <token>
 ```
 ```bash
 gkutils auth status

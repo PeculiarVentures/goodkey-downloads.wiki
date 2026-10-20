@@ -9,10 +9,6 @@ To begin using the GoodKey desktop client, download the latest version from the 
 > [!NOTE]
 > **Important:** When installing or updating the GoodKey application, it is recommended to close any applications that interact with it, such > as Adobe Acrobat, Fortify, and others, to avoid potential conflicts.
 
-## Setting the environment variable you can look at [this part](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment#setting-the-environment-variable-on-windows)
-
-The GoodKey application supports working with different servers. By default, it operates with the production server. To use the canary server, you need to set a global environment variable `GOODKEY_ENV` with the value `canary`.
-
 ## Downloading the Windows SDK
 
 You need to have the Windows SDK installed. You can download the Windows SDK from the official Microsoft website:
@@ -98,13 +94,11 @@ rpc error: code = Unknown desc = Client for GoodKey Server is not initialized. R
 **Option 1: Register the Client with a Token**
 
 ```bash
-gkutils auth register -t <YourAccessToken> -e canary
+gkutils auth register -t <YourAccessToken>
 ```
 > Replace <YourAccessToken> with your actual token.
 
 **Option 2: Register the Client via Browser**
-
-**You can also use registering the Client via browser, but before that you need to go through [GoodKey configuring server environment ](https://github.com/PeculiarVentures/goodkey-downloads/wiki/GoodKey-configuring-server-environment)**
 
 1. **Initiate the Registration Process:**
 

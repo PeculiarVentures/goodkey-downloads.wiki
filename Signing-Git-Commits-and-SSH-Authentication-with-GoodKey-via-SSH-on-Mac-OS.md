@@ -1,5 +1,3 @@
-**Want a Verified GitHub commit with GoodKey?** Follow the six steps below.
-
 GitHub also has a separate **Authentication Key** for `git` over SSH — that is optional and covered at the end. An SSH **certificate** is not required.
 
 **Recommended key:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512).
@@ -14,10 +12,13 @@ GitHub also has a separate **Authentication Key** for `git` over SSH — that is
 
 ```bash
 gkutils auth register
-gkutils auth status
 ```
 
-A browser opens for GoodKey login. When `auth status` shows your account, continue.
+A browser opens for GoodKey login. Log in and check status 
+
+```bash
+gkutils auth status
+```
 
 ### 2. Create a signing key in the Portal
 

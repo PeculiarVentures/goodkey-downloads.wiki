@@ -1,5 +1,3 @@
-# Signing Git commits and SSH authentication with GoodKey (macOS)
-
 **Want a Verified GitHub commit with GoodKey?** Follow the six steps below.
 
 GitHub also has a separate **Authentication Key** for `git` over SSH — that is optional and covered at the end. An SSH **certificate** is not required.

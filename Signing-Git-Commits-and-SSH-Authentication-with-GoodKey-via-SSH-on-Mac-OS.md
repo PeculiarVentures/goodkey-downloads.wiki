@@ -1,105 +1,123 @@
 # Signing Git commits and SSH authentication with GoodKey (macOS)
 
-Two separate GitHub registrations (you can use the same GoodKey key for both):
+GitHub treats these as two separate registrations (the same GoodKey key can be used for both):
 
 | Goal | GitHub key type | Success looks like |
 |------|-----------------|--------------------|
 | Sign commits | **Signing Key** | Commit is **Verified** |
 | `git` over SSH | **Authentication Key** | `ssh -T git@github.com` succeeds |
 
-**Recommended key in GoodKey:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512). You need a signing **key** and its OpenSSH public key (`ssh-rsa …`) — an SSH **certificate** is not required for these flows.
+**Recommended key:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512). You need a signing **key** and its OpenSSH public key (`ssh-rsa …`). An SSH **certificate** is not required.
 
-**Prerequisites:** [GoodKey client](https://github.com/PeculiarVentures/goodkey-downloads/releases), [Portal](https://app.goodkey.co/), PKCS#11 module at `/usr/local/lib/gkp11.so` (adjust the path if yours differs).
+**Prerequisites:** [GoodKey client](https://github.com/PeculiarVentures/goodkey-downloads/releases), [Portal](https://app.goodkey.co/), Git 2.34+, PKCS#11 module at `/usr/local/lib/gkp11.so` (adjust if different).
 
 ---
 
 ## Setup (once)
 
-### 1. Authenticate the client
+### 1. Authenticate and pick a key
 
 ```bash
-gkutils auth register
+gkutils auth register   # if needed
 gkutils auth status
 gkutils key list
 ```
 
-### 2. Create the key
+In the Portal → **Keys** → create or select **`RSASSA_PKCS1_4096_SHA512`** → keep it **Active**.
 
-In the Portal → **Keys** → create **`RSASSA_PKCS1_4096_SHA512`** → keep it **Active**. Confirm with `gkutils key list`.
+Set the key ID you will use:
+
+```bash
+KEY_ID="your-goodkey-key-id"
+gkutils key info --id "$KEY_ID"
+```
+
+### 2. Export one OpenSSH public key
+
+Prefer export **by key ID**. Do not redirect `ssh-keygen -D` straight into `goodkey.pub` when GoodKey exposes several keys — that file would contain multiple lines and break `user.signingkey`.
+
+```bash
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+
+gkutils key pub \
+  --id "$KEY_ID" \
+  --format ssh \
+  --out "$HOME/.ssh/goodkey.pub"
+```
+
+Check:
+
+```bash
+wc -l < "$HOME/.ssh/goodkey.pub"    # expect 1
+cat "$HOME/.ssh/goodkey.pub"        # one line: ssh-rsa AAAA…
+ssh-keygen -lf "$HOME/.ssh/goodkey.pub"
+pbcopy < "$HOME/.ssh/goodkey.pub"
+```
 
 ### 3. Load GoodKey into the SSH agent
 
-Identities live on the agent behind `SSH_AUTH_SOCK` (not “in the terminal”). If the variable is empty:
+Identities live on the agent behind `SSH_AUTH_SOCK`. Prefer the existing macOS login agent; only start a new one if the socket is empty:
 
 ```bash
-eval "$(ssh-agent -s)"
-```
+echo "$SSH_AUTH_SOCK"
+# if empty:
+#   eval "$(ssh-agent -s)"
 
-Then:
-
-```bash
 ssh-add -s /usr/local/lib/gkp11.so
-ssh-add -L
+ssh-add -l
 ```
 
-At the PIN/password prompt, press **Enter** or type any short string (GoodKey does not use a real unlock PIN). Expected: `Card added: …` and one or more `ssh-rsa …` lines.
+At the PIN/password prompt, press **Enter** (GoodKey does not use that value as a real unlock PIN). Expected: `Card added: …`. The agent may list several keys; Git will use the one in `user.signingkey`.
 
-If you get `agent refused operation`, run `eval "$(ssh-agent -s)"` and retry `ssh-add -s`.
+Optional check that this public key can sign via the agent:
 
-> After reboot, another terminal with a different `SSH_AUTH_SOCK`, or a GoodKey restart, run `ssh-add -s` again in the shell where you commit or push. Do **not** put `ssh-add -s` in `~/.zshrc` or start a new agent in every window.
+```bash
+ssh-add -T "$HOME/.ssh/goodkey.pub"
+```
+
+> After reboot or a different `SSH_AUTH_SOCK`, run `ssh-add -s` again in the shell (or app) that runs Git. Do not put `ssh-add -s` in `~/.zshrc` or start a new agent in every window.
 
 ---
 
 ## Sign Git commits
 
-### 1. Save the OpenSSH public key
+1. GitHub → **Settings** → **SSH and GPG keys** → **New SSH key** → type **Signing Key** → paste the line from `~/.ssh/goodkey.pub` → save.
 
-```bash
-ssh-keygen -D /usr/local/lib/gkp11.so
-# or: ssh-add -L
-```
-
-GitHub needs **one OpenSSH line** (`ssh-rsa AAAA…`), not PEM.
-
-**One key:** 
-
-```bash
-mkdir -p ~/.ssh
-ssh-keygen -D /usr/local/lib/gkp11.so > ~/.ssh/goodkey.pub
-cat ~/.ssh/goodkey.pub
-```
-
-**Several keys:** pick the line for your `RSASSA_PKCS1_4096_SHA512` key, put only that line in `~/.ssh/goodkey.pub`, then `cat` it. Copy with `pbcopy < ~/.ssh/goodkey.pub`.
-
-### 2. Add it on GitHub as a Signing Key
-
-GitHub → **Settings** → **SSH and GPG keys** → **New SSH key** → type **Signing Key** → paste the line → save.
-
-### 3. Configure Git
+2. Configure Git:
 
 ```bash
 git config --global gpg.format ssh
-git config --global user.signingkey ~/.ssh/goodkey.pub
+git config --global user.signingkey "$HOME/.ssh/goodkey.pub"
 git config --global commit.gpgSign true
 ```
 
-### 4. Test
+3. Commit and push; on GitHub the commit should be **Verified**.
 
 ```bash
 git commit -m "Test commit with GoodKey SSH signature"
 git push
 ```
 
-On GitHub the commit should be **Verified**.
+Use a Git `user.email` that is associated with your GitHub account.
 
 ---
 
 ## SSH authentication (optional)
 
-Same public key (or another `RSASSA_PKCS1_4096_SHA512` key):
+1. GitHub → **New SSH key** → type **Authentication Key** → paste the same (or another) `ssh-rsa` line.
 
-1. GitHub → **New SSH key** → type **Authentication Key** → paste the `ssh-rsa` line.
-2. Ensure `ssh-add -L` shows the key in this shell, then:
+2. To force this identity when several keys are loaded, add to `~/.ssh/config`:
+
+```sshconfig
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/goodkey.pub
+    IdentitiesOnly yes
+```
+
+3. Test:
 
 ```bash
 ssh -T git@github.com
@@ -107,7 +125,7 @@ ssh -T git@github.com
 
 Expected: `Hi <username>! You've successfully authenticated…`
 
-> `PKCS11Provider` in `~/.ssh/config` can help SSH login; it does **not** replace the Git signing setup above.
+This SSH config is for authentication only; it is not required for commit signing.
 
 ---
 
@@ -116,8 +134,12 @@ Expected: `Hi <username>! You've successfully authenticated…`
 | Problem | Fix |
 |---------|-----|
 | Client not initialized | `gkutils auth register` |
-| Key missing in another terminal | Compare `echo "$SSH_AUTH_SOCK"`; re-run `ssh-add -s` |
-| Wrong key / several `ssh-rsa` lines | One line in `~/.ssh/goodkey.pub`; same line on GitHub |
-| GitHub rejects the key | Use `RSASSA_PKCS1_4096_SHA512`; paste OpenSSH, not PEM |
-| Commit not Verified | Key type must be **Signing Key**; check `gpg.format` / `user.signingkey`; reload agent |
-| Clear agent | `ssh-add -D`, then `ssh-add -s /usr/local/lib/gkp11.so` again |
+| Key missing in another terminal / IDE | Compare `echo "$SSH_AUTH_SOCK"`; re-run `ssh-add -s` for that agent |
+| Several keys / wrong signing key | Re-export with `gkutils key pub --id … --format ssh`; ensure `goodkey.pub` has one line |
+| `agent refused operation` | Confirm `/usr/local/lib/gkp11.so` exists; retry `ssh-add -s`; avoid a one-off agent unless diagnosing |
+| Commit not Verified | GitHub key type **Signing Key**; matching `user.signingkey`; `ssh-add -T ~/.ssh/goodkey.pub` |
+| Reload provider | `ssh-add -e /usr/local/lib/gkp11.so` then `ssh-add -s /usr/local/lib/gkp11.so` (prefer this over `ssh-add -D`) |
+
+### Fallback without `gkutils key pub --format ssh`
+
+If your client build does not support SSH format yet, list keys with `ssh-keygen -D /usr/local/lib/gkp11.so`, copy **exactly one** `ssh-rsa` line for your key into `~/.ssh/goodkey.pub`, then `wc -l` / `ssh-keygen -lf` as above.

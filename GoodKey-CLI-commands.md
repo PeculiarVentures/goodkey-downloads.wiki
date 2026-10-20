@@ -129,7 +129,7 @@ open /tmp
 cat /tmp/GoodKeyPkcs11.log
 ```
 > [!NOTE]
-> Extract the public key for a key and output it in PEM or DER format, to a file or stdout.
+> Extract the public key for a key and output it in PEM, DER, or SSH format, to a file or stdout.
 
 Usage:
 
@@ -141,8 +141,14 @@ Usage:
 Flags:
 
   -d, --debug           Enable debug mode.
-  -f, --format string   Output format: pem or der (default: pem). (default "pem")
+  -f, --format string   Output format: pem, der, or ssh (default: pem).
   -h, --help            help for pub
   -i, --id string       ID of the key to extract public key from (required).
   -o, --out string      Output file (if not set, output to stdout).
+```
+
+Example (OpenSSH public key for GitHub signing / SSH auth):
+
+```bash
+gkutils key pub --id <key_ID> --format ssh --out ~/.ssh/goodkey.pub
 ```

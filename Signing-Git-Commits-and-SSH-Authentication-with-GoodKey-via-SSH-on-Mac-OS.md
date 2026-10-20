@@ -6,8 +6,6 @@ GitHub also has a separate **Authentication Key** for `git` over SSH — that is
 
 ---
 
-## Sign commits in 6 steps
-
 ### 1. Install the client and sign in
 
 ```bash

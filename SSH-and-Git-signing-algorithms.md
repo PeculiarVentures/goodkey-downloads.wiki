@@ -6,7 +6,7 @@ Compatibility of Goodkey key algorithms with **SSH authentication**, **Git commi
 
 **Note:** GitHub requires RSA keys to be at least **3072** bits. Prefer `4096` (as in the walkthrough default `RSASSA_PKCS1_4096_SHA512`). Do not use RSA-2048 for GitHub SSH authentication or commit signing.
 
-For a step-by-step walkthrough, see [Signing Git Commits and SSH Authentication with Goodkey via SSH on Mac OS](Signing-Git-Commits-and-SSH-Authentication-with-GoodKey-via-SSH-on-Mac-OS).
+For a step-by-step walkthrough, see [Signing Git Commits and SSH Authentication with Goodkey via SSH on Mac OS](Signing-Git-Commits-and-SSH-Authentication-with-Goodkey-via-SSH-on-Mac-OS).
 
 | Goodkey algorithm | SSH authentication | Git signing | Current CLI / agent path | Notes |
 |-------------------|--------------------|-------------|--------------------------|-------|

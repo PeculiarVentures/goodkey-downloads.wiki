@@ -1,6 +1,6 @@
 GitHub also has a separate **Authentication Key** for `git` over SSH — that is optional and covered at the end. An SSH **certificate** is not required.
 
-**Recommended key:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512).
+**Recommended algorithm:** `RSASSA_PKCS1_4096_SHA512` (RSA, PKCS#1 v1.5, 4096-bit, SHA-512). Create a new key with it, or use an existing active key that has this algorithm. Other SSH/Git-compatible options: [SSH and Git signing algorithms](SSH-and-Git-signing-algorithms).
 
 **Need:** [GoodKey client](https://github.com/PeculiarVentures/goodkey-downloads/releases), [Portal](https://app.goodkey.co/), Git 2.34+, PKCS#11 module at `/usr/local/lib/gkp11.so` (adjust if different).
 
@@ -144,3 +144,9 @@ Expected: `Hi <username>! You've successfully authenticated…`
 ### Fallback without `gkutils key pub --format ssh`
 
 If your client build does not support SSH format yet, run `ssh-keygen -D /usr/local/lib/gkp11.so`, copy **exactly one** `ssh-rsa` line for your key into `~/.ssh/goodkey.pub`, then continue from step 4.
+
+---
+
+## See also
+
+- [SSH and Git signing algorithms](SSH-and-Git-signing-algorithms) — which GoodKey algorithms work with SSH authentication and Git commit signing
